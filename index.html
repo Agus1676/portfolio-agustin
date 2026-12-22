@@ -1,1034 +1,574 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portafolio profesional de Agustin Pollan - Desarrollador Full Stack.">
-    <title>Agustin Pollan | Desarrollador Full Stack</title>
-    
-    <!-- Google Fonts -->
+    <title>Agustín Pollán — Full Stack Developer | Web, E-Commerce & AI Automation</title>
+    <meta name="description" content="Full Stack Developer en Argentina. Desarrollo de tiendas online con stock en tiempo real, motores de reserva directa, software a medida y automatizaciones con IA y n8n.">
+    <meta name="theme-color" content="#06070a">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    
-    <!-- Header / Top Nav -->
-    <header class="top-nav">
-        <div class="container nav-container">
-            <a href="#" class="logo">Agustin <span class="logo-accent">Pollan</span></a>
-            <nav class="center-nav">
-                <a href="#inicio" class="nav-item active">Inicio</a>
-                <a href="#sobre-mi" class="nav-item">Sobre mi</a>
-                <a href="#educacion" class="nav-item">Educación</a>
-                <a href="#habilidades" class="nav-item">Habilidades</a>
-                <a href="#proyectos" class="nav-item">Proyectos</a>
-                <a href="#contacto" class="nav-item">Contacto</a>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menú"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></nav>
+    <!-- Top Scroll Progress Line -->
+    <div class="scroll-progress-line" aria-hidden="true"></div>
+
+    <!-- Custom Magnetic Media Cursor (Desktop pointer devices only) -->
+    <div class="media-cursor" id="mediaCursor" aria-hidden="true">
+        <span data-i18n="cursor.visit">Visitar sitio</span>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="shell header-inner">
+            <a href="#inicio" class="wordmark">Agustín Pollán</a>
+
+            <div class="header-controls">
+                <nav class="primary-nav" id="primaryNav" aria-label="Navegación principal">
+                    <a href="#trabajos" data-i18n="nav.work">Proyectos</a>
+                    <a href="#archivo" data-i18n="nav.clients">Clientes en vivo</a>
+                    <a href="#capacidades" data-i18n="nav.services">Servicios</a>
+                    <a href="#proceso" data-i18n="nav.process">Proceso</a>
+                    <a href="#contacto" class="nav-cta" data-i18n="nav.cta">Consultar proyecto</a>
+                </nav>
+
+                <button type="button" class="lang-switch" id="langSwitch" aria-label="Switch language / Cambiar idioma">
+                    <span class="lang-opt is-active" data-lang-indicator="es">ES</span>
+                    <span class="lang-sep" aria-hidden="true">/</span>
+                    <span class="lang-opt" data-lang-indicator="en">EN</span>
+                </button>
+
+                <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </header>
 
     <main>
-        <!-- Hero Section -->
+        <!-- ================================================================
+             HERO: CUSTOM WEBGL FLUID-LIGHT SHADER + 3D PERSPECTIVE STAGE
+             ================================================================ -->
         <section id="inicio" class="hero-section">
-            <div class="container hero-split">
-                <div class="hero-left">
-                    <div class="greeting-badge">Hola, soy</div>
-                    <h1 class="hero-name">Agustin Pollan</h1>
-                    <h2 class="hero-subtitle">Desarrollador <span class="highlight-blue">Full Stack</span></h2>
-                    <p class="hero-desc">Creo soluciones digitales modernas y eficientes con tecnologías web de vanguardia. Apasionado por el desarrollo limpio, responsive y centrado en el usuario.</p>
-                    
+            <canvas id="webglHeroCanvas" class="webgl-canvas" aria-hidden="true"></canvas>
+            <div class="hero-radial-fade" aria-hidden="true"></div>
+
+            <div class="shell hero-grid">
+                <div class="hero-copy">
+                    <h1 class="hero-headline" data-i18n="hero.headline">Desarrollo web a medida, e-commerce y automatización con IA.</h1>
+                    <p class="hero-subcopy" data-i18n="hero.subcopy">Construimos tiendas con stock en tiempo real, sistemas de reserva directa sin comisiones y agentes inteligentes en n8n para negocios que operan todos los días.</p>
+
                     <div class="hero-actions">
-                        <a href="#proyectos" class="btn-hero-primary">Ver Proyectos</a>
-                        <a href="#contacto" class="btn-hero-outline">Contáctame</a>
-                        <a href="/Agustin_Pollan_CV.pdf" download class="btn-hero-cv">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y2="15"/></svg> Descargar CV
+                        <a href="#contacto" class="btn-primary" data-i18n="hero.ctaPrimary">Solicitar presupuesto</a>
+                        <a href="#trabajos" class="btn-secondary" data-i18n="hero.ctaSecondary">Explorar trabajos</a>
+                    </div>
+                </div>
+
+                <!-- Interactive 3D Perspective Stage with Uncropped 16:10 Real Captures -->
+                <div class="hero-stage-wrap">
+                    <div class="hero-rig-3d" id="heroRig3D" aria-label="3D showcase">
+                        <button type="button" class="stage-plane" data-plane="0" aria-label="Horacio Loria Propiedades">
+                            <div class="plane-bar">
+                                <span class="plane-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="plane-url">horacioloriainmobiliaria.com.ar</span>
+                                <span class="plane-tag" data-i18n="hero.tagRealEstate">Inmobiliaria</span>
+                            </div>
+                            <div class="plane-screen">
+                                <img src="assets/horacioloria.png" alt="Horacio Loria Propiedades" fetchpriority="high" width="1280" height="800">
+                                <div class="plane-glare" aria-hidden="true"></div>
+                            </div>
+                        </button>
+
+                        <button type="button" class="stage-plane" data-plane="1" aria-label="NFG Voiceover">
+                            <div class="plane-bar">
+                                <span class="plane-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="plane-url">nfgvoiceover.com.ar</span>
+                                <span class="plane-tag" data-i18n="hero.tagMedia">Audiovisual</span>
+                            </div>
+                            <div class="plane-screen">
+                                <img src="assets/nfgvoiceover.png" alt="NFG Voiceover" fetchpriority="low" width="1280" height="800">
+                                <div class="plane-glare" aria-hidden="true"></div>
+                            </div>
+                        </button>
+
+                        <button type="button" class="stage-plane" data-plane="2" aria-label="Hotel 3 Reyes">
+                            <div class="plane-bar">
+                                <span class="plane-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="plane-url">tresreyeshotel.com.ar</span>
+                                <span class="plane-tag" data-i18n="hero.tagHospitality">Hotelería</span>
+                            </div>
+                            <div class="plane-screen">
+                                <img src="assets/tresreyeshotel.png" alt="Hotel 3 Reyes" fetchpriority="low" width="1280" height="800">
+                                <div class="plane-glare" aria-hidden="true"></div>
+                            </div>
+                        </button>
+                    </div>
+                    <p class="stage-hint" data-i18n="hero.stageHint">Tocá una ventana para traerla al frente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             STICKY STACKING PROJECT CARDS (5 Flagship Production Platforms)
+             ================================================================ -->
+        <section id="trabajos" class="section-block stack-section">
+            <div class="shell">
+                <div class="section-intro">
+                    <h2 class="section-heading" data-i18n="work.heading">Plataformas destacadas</h2>
+                    <p class="section-summary" data-i18n="work.summary">Selección de sistemas comerciales en producción diseñados y programados de punta a punta, desde la interfaz hasta la base de datos y el panel de administración.</p>
+                </div>
+
+                <div class="stack-deck" id="stackDeck">
+                    <!-- Stack Card 1 -->
+                    <div class="stack-item" style="--i: 0;">
+                        <article class="stack-card">
+                            <div class="stack-card-veil" aria-hidden="true"></div>
+                            <div class="stack-card-content">
+                                <div class="stack-info">
+                                    <div class="stack-top-meta">
+                                        <span class="stack-category" data-i18n="case1.cat">Real Estate & Alquileres</span>
+                                        <span class="stack-domain">horacioloriainmobiliaria.com.ar</span>
+                                    </div>
+                                    <h3 class="stack-title">Horacio Loria Propiedades</h3>
+                                    <p class="stack-desc" data-i18n="case1.desc">Portal inmobiliario full-stack para alquileres de temporada y ventas en Necochea y Quequén. Integra buscador multi-criterio por fechas de estadía, capacidad, zona y tipología con un panel privado para administrar propiedades e imágenes.</p>
+                                    <div class="stack-deliverables">
+                                        <span>React & TypeScript</span>
+                                        <span>Express API</span>
+                                        <span>Prisma ORM</span>
+                                        <span data-i18n="case1.tag4">Panel Propietario</span>
+                                    </div>
+                                    <a href="https://horacioloriainmobiliaria.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive">Abrir plataforma en vivo</a>
+                                </div>
+                                <a href="https://horacioloriainmobiliaria.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-visual" data-cursor-target aria-label="Horacio Loria Propiedades">
+                                    <div class="viewport-frame">
+                                        <div class="viewport-bar" aria-hidden="true">
+                                            <span class="plane-dots"><i></i><i></i><i></i></span>
+                                            <span class="viewport-url">horacioloriainmobiliaria.com.ar</span>
+                                        </div>
+                                        <div class="viewport-screen">
+                                            <img src="assets/horacioloria.png" alt="Horacio Loria Propiedades" loading="lazy" width="1280" height="800">
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Stack Card 2 -->
+                    <div class="stack-item" style="--i: 1;">
+                        <article class="stack-card">
+                            <div class="stack-card-veil" aria-hidden="true"></div>
+                            <div class="stack-card-content">
+                                <div class="stack-info">
+                                    <div class="stack-top-meta">
+                                        <span class="stack-category" data-i18n="case2.cat">Hotelería Boutique</span>
+                                        <span class="stack-domain">tresreyeshotel.com.ar</span>
+                                    </div>
+                                    <h3 class="stack-title">Hotel 3 Reyes</h3>
+                                    <p class="stack-desc" data-i18n="case2.desc">Experiencia digital editorial y motor de consulta de disponibilidad directa para hotel boutique a metros del mar. Pensado para convertir tráfico directo sin pagar comisiones a portales intermediarios.</p>
+                                    <div class="stack-deliverables">
+                                        <span>Next.js</span>
+                                        <span>TypeScript</span>
+                                        <span>Supabase</span>
+                                        <span data-i18n="case2.tag4">Reservas Directas</span>
+                                    </div>
+                                    <a href="https://tresreyeshotel.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive">Abrir plataforma en vivo</a>
+                                </div>
+                                <a href="https://tresreyeshotel.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-visual" data-cursor-target aria-label="Hotel 3 Reyes">
+                                    <div class="viewport-frame">
+                                        <div class="viewport-bar" aria-hidden="true">
+                                            <span class="plane-dots"><i></i><i></i><i></i></span>
+                                            <span class="viewport-url">tresreyeshotel.com.ar</span>
+                                        </div>
+                                        <div class="viewport-screen">
+                                            <img src="assets/tresreyeshotel.png" alt="Hotel 3 Reyes" loading="lazy" width="1280" height="800">
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Stack Card 3 -->
+                    <div class="stack-item" style="--i: 2;">
+                        <article class="stack-card">
+                            <div class="stack-card-veil" aria-hidden="true"></div>
+                            <div class="stack-card-content">
+                                <div class="stack-info">
+                                    <div class="stack-top-meta">
+                                        <span class="stack-category" data-i18n="case3.cat">Producción Audiovisual</span>
+                                        <span class="stack-domain">nfgvoiceover.com.ar</span>
+                                    </div>
+                                    <h3 class="stack-title">NFG Voiceover</h3>
+                                    <p class="stack-desc" data-i18n="case3.desc">Plataforma bilingüe (español e inglés) para estudio de locución comercial y doblaje internacional. Incluye reproductor propio de demos en alta fidelidad alojados en la nube, catálogo audiovisual y agenda de sesiones.</p>
+                                    <div class="stack-deliverables">
+                                        <span>React & TypeScript</span>
+                                        <span>Neon Postgres</span>
+                                        <span>Vercel Blob Audio</span>
+                                        <span data-i18n="case3.tag4">Multi-idioma ES/EN</span>
+                                    </div>
+                                    <a href="https://nfgvoiceover.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive">Abrir plataforma en vivo</a>
+                                </div>
+                                <a href="https://nfgvoiceover.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-visual" data-cursor-target aria-label="NFG Voiceover">
+                                    <div class="viewport-frame">
+                                        <div class="viewport-bar" aria-hidden="true">
+                                            <span class="plane-dots"><i></i><i></i><i></i></span>
+                                            <span class="viewport-url">nfgvoiceover.com.ar</span>
+                                        </div>
+                                        <div class="viewport-screen">
+                                            <img src="assets/nfgvoiceover.png" alt="NFG Voiceover" loading="lazy" width="1280" height="800">
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Stack Card 4 -->
+                    <div class="stack-item" style="--i: 3;">
+                        <article class="stack-card">
+                            <div class="stack-card-veil" aria-hidden="true"></div>
+                            <div class="stack-card-content">
+                                <div class="stack-info">
+                                    <div class="stack-top-meta">
+                                        <span class="stack-category" data-i18n="case4.cat">E-Commerce Especializado</span>
+                                        <span class="stack-domain">grandlinetcg.com.ar</span>
+                                    </div>
+                                    <h3 class="stack-title">Grand Line TCG</h3>
+                                    <p class="stack-desc" data-i18n="case4.desc">Tienda online de coleccionismo e importación directa en Recoleta, CABA. Resuelve cotización referenciada en dólar en vivo, control estricto de stock unitario para piezas únicas, preventas y despachos a todo el país.</p>
+                                    <div class="stack-deliverables">
+                                        <span>React & TypeScript</span>
+                                        <span>Supabase</span>
+                                        <span>Neon Postgres</span>
+                                        <span data-i18n="case4.tag4">Precios USD/ARS</span>
+                                    </div>
+                                    <a href="https://grandlinetcg.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive">Abrir plataforma en vivo</a>
+                                </div>
+                                <a href="https://grandlinetcg.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-visual" data-cursor-target aria-label="Grand Line TCG">
+                                    <div class="viewport-frame">
+                                        <div class="viewport-bar" aria-hidden="true">
+                                            <span class="plane-dots"><i></i><i></i><i></i></span>
+                                            <span class="viewport-url">grandlinetcg.com.ar</span>
+                                        </div>
+                                        <div class="viewport-screen">
+                                            <img src="assets/grandlinetcg.png" alt="Grand Line TCG" loading="lazy" width="1280" height="800">
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Stack Card 5 -->
+                    <div class="stack-item" style="--i: 4;">
+                        <article class="stack-card">
+                            <div class="stack-card-veil" aria-hidden="true"></div>
+                            <div class="stack-card-content">
+                                <div class="stack-info">
+                                    <div class="stack-top-meta">
+                                        <span class="stack-category" data-i18n="case5.cat">Hotelería & Turismo</span>
+                                        <span class="stack-domain">hotellosmirasoles.com.ar</span>
+                                    </div>
+                                    <h3 class="stack-title">Hotel Los Mirasoles</h3>
+                                    <p class="stack-desc" data-i18n="case5.desc">Sitio institucional de estética editorial con cotizador online de estadías para hotel costero en Necochea. Combina catálogo detallado de habitaciones familiares, servicios incluidos y consulta inmediata de disponibilidad.</p>
+                                    <div class="stack-deliverables">
+                                        <span>React & TypeScript</span>
+                                        <span>Neon Postgres</span>
+                                        <span data-i18n="case5.tag3">Cotizador de Estadías</span>
+                                        <span data-i18n="case5.tag4">SEO Local</span>
+                                    </div>
+                                    <a href="https://hotellosmirasoles.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive">Abrir plataforma en vivo</a>
+                                </div>
+                                <a href="https://hotellosmirasoles.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-visual" data-cursor-target aria-label="Hotel Los Mirasoles">
+                                    <div class="viewport-frame">
+                                        <div class="viewport-bar" aria-hidden="true">
+                                            <span class="plane-dots"><i></i><i></i><i></i></span>
+                                            <span class="viewport-url">hotellosmirasoles.com.ar</span>
+                                        </div>
+                                        <div class="viewport-screen">
+                                            <img src="assets/hotellosmirasoles.png" alt="Hotel Los Mirasoles" loading="lazy" width="1280" height="800">
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             INTERACTIVE LIVE CLIENT ARCHIVE (7 More Active .com.ar Brands)
+             ================================================================ -->
+        <section id="archivo" class="section-block section-surface cv-section">
+            <div class="shell">
+                <div class="section-header-row">
+                    <div>
+                        <h2 class="section-heading" data-i18n="archive.heading">Más marcas operando en producción</h2>
+                    </div>
+                    <div class="ledger-filters" role="tablist" aria-label="Filtrar clientes por rubro">
+                        <button type="button" class="filter-tab is-selected" data-sector="all" data-i18n="archive.filterAll">Todos (7)</button>
+                        <button type="button" class="filter-tab" data-sector="ecommerce" data-i18n="archive.filterEco">E-Commerce (5)</button>
+                        <button type="button" class="filter-tab" data-sector="hoteleria" data-i18n="archive.filterHot">Hotelería (2)</button>
+                    </div>
+                </div>
+
+                <div class="ledger-layout">
+                    <div class="ledger-rows" id="clientLedger">
+                        <a href="https://suplementostop.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row is-highlighted" data-sector="ecommerce" data-summary-key="archive.row1.summary" data-summary="Tienda oficial en Recoleta (CABA) con buscador instantáneo, reglas de descuento por medio de pago y stock en base de datos.">
+                            <div class="ledger-thumb-wrap">
+                                <img src="assets/suplementostop.png" alt="Suplementos Top Recoleta" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                            </div>
+                            <div class="row-text-group">
+                                <div class="row-main">
+                                    <span class="row-name">Suplementos Top Recoleta</span>
+                                    <span class="row-vertical" data-i18n="archive.row1.vert">E-Commerce & Gestión de Inventario</span>
+                                </div>
+                                <span class="row-domain">suplementostop.com.ar</span>
+                            </div>
+                        </a>
+
+                        <a href="https://dydhotel.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="hoteleria" data-summary-key="archive.row2.summary" data-summary="Plataforma hotelera en Villa Díaz Vélez con consulta directa por categoría de habitación y administración sobre Supabase.">
+                            <div class="ledger-thumb-wrap">
+                                <img src="assets/dydhotel.png" alt="DYD Hotel Necochea" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                            </div>
+                            <div class="row-text-group">
+                                <div class="row-main">
+                                    <span class="row-name">DYD Hotel</span>
+                                    <span class="row-vertical" data-i18n="archive.row2.vert">Hotelería & Reserva Directa</span>
+                                </div>
+                                <span class="row-domain">dydhotel.com.ar</span>
+                            </div>
+                        </a>
+
+                        <a href="https://hotelaltamare.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="hoteleria" data-summary-key="archive.row3.summary" data-summary="Sitio web oficial y canal de reservas directas para hotel con suites, hidromasaje y microcine a 30 metros de la playa.">
+                            <div class="ledger-thumb-wrap">
+                                <img src="assets/altamare.png" alt="Alta Mare Hotel & Suites" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                            </div>
+                            <div class="row-text-group">
+                                <div class="row-main">
+                                    <span class="row-name">Alta Mare Hotel & Suites</span>
+                                    <span class="row-vertical" data-i18n="archive.row3.vert">Hotelería Frente al Mar</span>
+                                </div>
+                                <span class="row-domain">hotelaltamare.com.ar</span>
+                            </div>
+                        </a>
+
+                        <a href="https://azkabanstore.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="ecommerce" data-summary-key="archive.row4.summary" data-summary="Tienda online de indumentaria urbana y deportiva con selector de talles, colecciones de temporada y envíos nacionales.">
+                            <div class="ledger-thumb-wrap">
+                                <img src="assets/azkabanstore.png" alt="Azkaban Store" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                            </div>
+                            <div class="row-text-group">
+                                <div class="row-main">
+                                    <span class="row-name">Azkaban Store</span>
+                                    <span class="row-vertical" data-i18n="archive.row4.vert">E-Commerce Indumentaria & Streetwear</span>
+                                </div>
+                                <span class="row-domain">azkabanstore.com.ar</span>
+                            </div>
+                        </a>
+
+                        <a href="https://www.jokerssuplementosdeportivos.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="ecommerce" data-summary-key="archive.row5.summary" data-summary="E-commerce regional para La Plata, Berisso y Ensenada con carrito persistente, promociones bancarias y sincronización Firebase.">
+                            <div class="ledger-thumb-wrap">
+                                <img src="assets/jokers.png" alt="Joker's Suplementos" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                            </div>
+                            <div class="row-text-group">
+                                <div class="row-main">
+                                    <span class="row-name">Joker's Suplementos</span>
+                                    <span class="row-vertical" data-i18n="archive.row5.vert">E-Commerce & Panel Cloud</span>
+                                </div>
+                                <span class="row-domain">jokerssuplementosdeportivos.com.ar</span>
+                            </div>
+                        </a>
+
+                        <a href="https://suplementoschivil.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="ecommerce" data-summary-key="archive.row6.summary" data-summary="Catálogo e-commerce sincronizado en tiempo real con Supabase, filtrado por objetivos físicos y guía nutricional.">
+                            <div class="ledger-thumb-wrap">
+                                <img src="assets/suplementoschivil.png" alt="Suplementos Chivilcoy" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                            </div>
+                            <div class="row-text-group">
+                                <div class="row-main">
+                                    <span class="row-name">Suplementos Chivilcoy</span>
+                                    <span class="row-vertical" data-i18n="archive.row6.vert">E-Commerce & Stock Real</span>
+                                </div>
+                                <span class="row-domain">suplementoschivil.com.ar</span>
+                            </div>
+                        </a>
+
+                        <a href="https://www.emilianocustomshop.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="ecommerce" data-summary-key="archive.row7.summary" data-summary="Tienda oficial mayorista y minorista de estética vehicular, detailing e iluminación automotriz con envíos a todo el país.">
+                            <div class="ledger-thumb-wrap">
+                                <img src="assets/emiliano.png" alt="Emiliano Custom Shop" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                            </div>
+                            <div class="row-text-group">
+                                <div class="row-main">
+                                    <span class="row-name">Emiliano Custom Shop</span>
+                                    <span class="row-vertical" data-i18n="archive.row7.vert">E-Commerce Automotriz</span>
+                                </div>
+                                <span class="row-domain">emilianocustomshop.com.ar</span>
+                            </div>
                         </a>
                     </div>
-                    
-                    <div class="social-circles">
-                        <a href="https://github.com/Agus1676" target="_blank" aria-label="GitHub" class="social-circle">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+
+                    <aside class="ledger-preview-pane" aria-live="polite">
+                        <a href="https://suplementostop.com.ar/" target="_blank" rel="noopener noreferrer" id="ledgerPreviewLink" class="preview-card" data-cursor-target>
+                            <div class="viewport-bar" aria-hidden="true">
+                                <span class="plane-dots"><i></i><i></i><i></i></span>
+                                <span id="ledgerPreviewBarUrl" class="viewport-url">suplementostop.com.ar</span>
+                            </div>
+                            <div class="preview-image-box">
+                                <img id="ledgerPreviewImage" src="assets/suplementostop.png" alt="Suplementos Top Recoleta" loading="lazy" width="1280" height="800">
+                            </div>
+                            <div class="preview-caption">
+                                <div class="preview-caption-top">
+                                    <strong id="ledgerPreviewTitle">Suplementos Top Recoleta</strong>
+                                    <span id="ledgerPreviewDomain" class="stack-domain">suplementostop.com.ar</span>
+                                </div>
+                                <p id="ledgerPreviewSummary">Tienda oficial en Recoleta (CABA) con buscador instantáneo, reglas de descuento por medio de pago y stock en base de datos.</p>
+                            </div>
                         </a>
-                        <a href="https://www.linkedin.com/in/agustinpollan/" target="_blank" aria-label="LinkedIn" class="social-circle">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             CAPABILITIES / SERVICES (Now with AI Automation & n8n Chatbots)
+             ================================================================ -->
+        <section id="capacidades" class="section-block cv-section">
+            <div class="shell asymmetric-split">
+                <div class="split-sticky-col">
+                    <h2 class="section-heading" data-i18n="services.heading">Soluciones diseñadas para operar y escalar</h2>
+                    <p class="section-summary" data-i18n="services.summary">Cada negocio tiene reglas propias. Desarrollamos activos digitales sin plantillas genéricas ni comisiones mensuales sobre tus ventas.</p>
+                </div>
+
+                <div class="capabilities-stack">
+                    <article class="capability-block">
+                        <h3 data-i18n="services.s1.title">E-Commerce y catálogos con stock real</h3>
+                        <p data-i18n="services.s1.desc">Tiendas veloces pensadas para recibir tráfico de campañas sin caídas ni demoras. Gestión de inventario en tiempo real, variantes, precios bimonetarios, descuentos por medio de pago y panel privado simple para tu equipo.</p>
+                    </article>
+
+                    <article class="capability-block">
+                        <h3 data-i18n="services.s2.title">Sistemas de reserva para hoteles e inmobiliarias</h3>
+                        <p data-i18n="services.s2.desc">Canales propios de consulta y reserva directa para captar clientes sin entregar margen a plataformas intermediarias. Cotizadores de estadía por fechas, filtros avanzados de propiedades y posicionamiento local en Google.</p>
+                    </article>
+
+                    <article class="capability-block">
+                        <h3 data-i18n="services.s3.title">Aplicaciones web y software a medida</h3>
+                        <p data-i18n="services.s3.desc">Portales autogestionables, reproductores multimedia en la nube, paneles administrativos con control de acceso y bases de datos PostgreSQL diseñadas específicamente alrededor de tu flujo de trabajo.</p>
+                    </article>
+
+                    <article class="capability-block">
+                        <h3 data-i18n="services.s4.title">Automatización con IA, agentes y chatbots (n8n)</h3>
+                        <p data-i18n="services.s4.desc">Asistentes conversacionales con inteligencia artificial integrados a tu web, agenda y base de datos. Flujos automatizados en n8n para atender consultas las 24 horas, calificar clientes potenciales, consultar disponibilidad o stock y eliminar tareas manuales repetitivas.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             PROCESS
+             ================================================================ -->
+        <section id="proceso" class="section-block section-surface cv-section">
+            <div class="shell">
+                <div class="section-header-row">
+                    <h2 class="section-heading" data-i18n="process.heading">Proceso de trabajo</h2>
+                    <p class="section-summary" data-i18n="process.summary">Trato directo de principio a fin con quien diseña, programa y pone en marcha tu sistema.</p>
+                </div>
+
+                <ol class="process-steps">
+                    <li class="process-step">
+                        <span class="step-index">01</span>
+                        <h3 data-i18n="process.p1.title">Relevamiento y arquitectura</h3>
+                        <p data-i18n="process.p1.desc">Analizamos tu operación comercial, definimos la estructura de datos y acordamos un alcance cerrado con plazos claros.</p>
+                    </li>
+                    <li class="process-step">
+                        <span class="step-index">02</span>
+                        <h3 data-i18n="process.p2.title">Diseño visual y desarrollo</h3>
+                        <p data-i18n="process.p2.desc">Construimos la interfaz a medida para móviles y escritorio junto con la base de datos, automatizaciones y tu panel privado.</p>
+                    </li>
+                    <li class="process-step">
+                        <span class="step-index">03</span>
+                        <h3 data-i18n="process.p3.title">Dominio, despliegue y puesta en vivo</h3>
+                        <p data-i18n="process.p3.desc">Publicamos sobre infraestructura global con certificado SSL, configuración de dominio propio, indexación SEO y capacitación de uso.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             PROJECT INQUIRY & DIRECT CHANNELS
+             ================================================================ -->
+        <section id="contacto" class="section-block cv-section">
+            <div class="shell contact-split">
+                <div class="contact-copy">
+                    <h2 class="section-heading" data-i18n="contact.heading">Contame sobre tu proyecto</h2>
+                    <p class="section-summary" data-i18n="contact.summary">Completá el formulario con los detalles de tu negocio o escribime por correo. Respondo dentro de las 24 horas con un diagnóstico técnico y presupuesto estimado.</p>
+
+                    <div class="direct-channels">
+                        <a href="mailto:agustinpollanceo@gmail.com" class="channel-row">
+                            <span class="channel-name" data-i18n="contact.emailLabel">Correo electrónico</span>
+                            <span class="channel-value">agustinpollanceo@gmail.com</span>
                         </a>
-                        <a href="mailto:agustinpollanceo@gmail.com" aria-label="Email" class="social-circle">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                        <a href="https://www.linkedin.com/in/agustinpollan/" target="_blank" rel="noopener noreferrer" class="channel-row">
+                            <span class="channel-name">LinkedIn</span>
+                            <span class="channel-value">linkedin.com/in/agustinpollan</span>
                         </a>
                     </div>
                 </div>
-                
-                <div class="hero-right">
-                    <div class="hero-showcase-stage">
-                        <!-- Ambient Ring Glow -->
-                        <div class="hero-ambient-ring"></div>
-                        
-                        <!-- Desktop Monitor Showcase (APR Neumáticos) -->
-                        <div class="monitor-device">
-                            <div class="monitor-header">
-                                <div class="monitor-dots">
-                                    <span></span><span></span><span></span>
-                                </div>
-                                <span class="monitor-url">aprneumaticos.vercel.app</span>
-                            </div>
-                            <div class="monitor-screen">
-                                <img src="assets/apr-neumaticos.png" alt="APR Neumáticos Web" class="monitor-img">
-                            </div>
-                            <div class="monitor-stand"></div>
-                        </div>
 
-                        <!-- Phone Showcase (GUITA) -->
-                        <div class="phone-device float-anim">
-                            <div class="phone-notch"></div>
-                            <img src="assets/guita-screen.png" alt="GUITA Mobile App" class="phone-img">
+                <form id="contactForm" class="inquiry-form" novalidate>
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="clientName" data-i18n="form.nameLabel">Nombre y empresa</label>
+                            <input type="text" id="clientName" name="name" required autocomplete="name" data-i18n-placeholder="form.namePlaceholder" placeholder="Martín Gómez · Empresa">
                         </div>
-
-                        <!-- Floating Tech Badge -->
-                        <div class="floating-tech-badge">
-                            <i data-lucide="layers"></i>
-                            <span>Web & Mobile</span>
+                        <div class="field-group">
+                            <label for="clientEmail" data-i18n="form.emailLabel">Correo electrónico</label>
+                            <input type="email" id="clientEmail" name="email" required autocomplete="email" data-i18n-placeholder="form.emailPlaceholder" placeholder="nombre@empresa.com">
                         </div>
                     </div>
-                </div>
+
+                    <div class="field-group">
+                        <label for="projectType" data-i18n="form.typeLabel">Tipo de desarrollo</label>
+                        <select id="projectType" name="project_type">
+                            <option value="E-Commerce / Tienda Online" data-i18n="form.optEcommerce">E-Commerce / Tienda Online con stock</option>
+                            <option value="Hotelería / Inmobiliaria / Reservas" data-i18n="form.optHospitality">Plataforma para Hotelería o Inmobiliaria</option>
+                            <option value="Automatización con IA / Chatbot n8n" data-i18n="form.optAutomation">Automatización con IA / Chatbot Inteligente (n8n)</option>
+                            <option value="Sitio Web Corporativo" data-i18n="form.optCorporate">Sitio Web Institucional a Medida</option>
+                            <option value="Sistema / Software Comercial" data-i18n="form.optCustom">Sistema o Aplicación Web Personalizada</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="projectDetails" data-i18n="form.detailsLabel">Detalles y objetivos del proyecto</label>
+                        <textarea id="projectDetails" name="message" rows="4" required data-i18n-placeholder="form.detailsPlaceholder" placeholder="Rubro de tu negocio, si ya contás con un sitio actual y qué funcionalidades o automatizaciones necesitás..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full" id="submitInquiryBtn" data-i18n="form.submit">Enviar consulta</button>
+                    <p id="contactFormFeedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+                </form>
             </div>
         </section>
-        
-        <!-- Sobre Mi Section -->
-        <section id="sobre-mi" class="section">
-            <div class="container">
-                <div class="section-title-wrap">
-                    <h2 class="section-title">Sobre <span class="accent-line">mí</span></h2>
-                    <p class="section-subtitle">Conocé más sobre mi perfil y enfoque de desarrollo</p>
-                </div>
-                <div class="about-card">
-                    <div class="about-header-block">
-                        <h3>Desarrollador Full Stack enfocado en soluciones reales</h3>
-                        <p class="about-intro">Soy <strong class="text-dark">Agustin Pollan</strong>, desarrollador de Argentina. Construyo aplicaciones web y móviles de extremo a extremo con enfoque en rendimiento, mantenibilidad y experiencia de usuario.</p>
-                    </div>
+    </main>
 
-                    <div class="about-pillars-grid">
-                        <!-- Pillar 1: Frontend -->
-                        <div class="about-pillar">
-                            <div class="pillar-header">
-                                <div class="pillar-icon">
-                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                                </div>
-                                <h4>Desarrollo Frontend</h4>
-                            </div>
-                            <p>Especializado en interfaces modernas, reactivas y accesibles utilizando <strong class="text-dark">React</strong>, <strong class="text-dark">Next.js 15</strong> y <strong class="text-dark">TypeScript</strong>, optimizando tiempos de carga y usabilidad.</p>
-                        </div>
-
-                        <!-- Pillar 2: Backend -->
-                        <div class="about-pillar">
-                            <div class="pillar-header">
-                                <div class="pillar-icon">
-                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                                </div>
-                                <h4>Arquitectura Backend</h4>
-                            </div>
-                            <p>Construcción de APIs RESTful, microservicios y gestión de datos con <strong class="text-dark">Java (Spring Boot)</strong>, <strong class="text-dark">Node.js</strong>, <strong class="text-dark">Python</strong> y bases de datos <strong class="text-dark">PostgreSQL / Supabase</strong>.</p>
-                        </div>
-
-                        <!-- Pillar 3: Mobile -->
-                        <div class="about-pillar">
-                            <div class="pillar-header">
-                                <div class="pillar-icon">
-                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-                                </div>
-                                <h4>Desarrollo Mobile (Aprendizaje)</h4>
-                            </div>
-                            <p>Explorando el desarrollo nativo móvil mediante <strong class="text-dark">React Native</strong>, <strong class="text-dark">Expo SDK 52</strong> y persistencia local con <strong class="text-dark">SQLite</strong>, aplicado en el proyecto <strong class="text-dark">GUITA</strong>.</p>
-                        </div>
-                    </div>
-                </div>
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <div>
+                <strong class="footer-brand">Agustín Pollán</strong>
+                <p class="footer-note" data-i18n="footer.role">Full Stack Developer · Argentina</p>
             </div>
-        </section>
-
-        
-        <!-- Educación Section -->
-        <section id="educacion" class="section">
-            <div class="container">
-                <div class="section-title-wrap">
-                    <h2 class="section-title">Educación & Formación</h2>
-                    <p class="section-subtitle">Mi trayectoria académica y cursos de especialización</p>
-                </div>
-
-                <div class="education-grid">
-                    <!-- UTN Card -->
-                    <div class="education-card">
-                        <div class="edu-badge">Universidad</div>
-                        <h3 class="edu-title">Tecnicatura Universitaria en Programación</h3>
-                        <span class="edu-institution">UTN — Universidad Tecnológica Nacional</span>
-                        <p class="edu-desc">Estudiante activo. Formación técnica enfocada en el diseño de algoritmos, estructuras de datos, programación orientada a objetos, bases de datos relacionales y desarrollo de aplicaciones web de extremo a extremo.</p>
-                    </div>
-
-                    <!-- Courses Card -->
-                    <div class="education-card">
-                        <div class="edu-badge">Cursos & Certificaciones</div>
-                        <h3 class="edu-title">Cursos de Especialización</h3>
-                        
-                        <div class="courses-list">
-                            <div class="course-item">
-                                <span class="course-org">YPF Fundación</span>
-                                <h4 class="course-name">Inteligencia Artificial: Uso práctico de prompts</h4>
-                            </div>
-                            <div class="course-item">
-                                <span class="course-org">YPF Fundación</span>
-                                <h4 class="course-name">Ciberseguridad</h4>
-                            </div>
-                            <div class="course-item">
-                                <span class="course-org">Santander Open Academy</span>
-                                <h4 class="course-name">Programación en Python</h4>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="footer-links">
+                <a href="#inicio" data-i18n="footer.home">Inicio</a>
+                <a href="#trabajos" data-i18n="footer.work">Proyectos</a>
+                <a href="mailto:agustinpollanceo@gmail.com" data-i18n="footer.email">Correo</a>
+                <a href="https://www.linkedin.com/in/agustinpollan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
-        </section>
-
-        <!-- Tecnologías & Habilidades Section -->
-        <section id="habilidades" class="section bg-light-alt">
-            <div class="container">
-                <div class="section-title-wrap">
-                    <h2 class="section-title">Habilidades Técnicas</h2>
-                    <p class="section-subtitle">Tecnologías y herramientas que utilizo en mis desarrollos</p>
-                </div>
-
-                <div class="skills-compact-grid">
-                    <!-- Column 1: Frontend -->
-                    <div class="skill-compact-col">
-                        <h4>Frontend</h4>
-                        <div class="skill-chips-row-compact">
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#E34F26" d="M18.8 113.3L8.5 0h111l-10.3 113.3L63.9 128z"/><path fill="#EF652A" d="M64 117.8l36.7-10.2 8.8-96.6H64z"/></svg> HTML5</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#1572B6" d="M18.8 113.3L8.5 0h111l-10.3 113.3L63.9 128z"/><path fill="#33A9DC" d="M64 117.8l36.7-10.2 8.8-96.6H64z"/></svg> CSS3</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#F7DF1E" d="M0 0h128v128H0z"/><path d="M67.3 104.3c3.2 5.2 7.7 8.6 14.8 8.6 6.2 0 10.2-3 10.2-7.4 0-5.2-4.1-7.1-11-10.1l-3.8-1.7c-11-4.7-18.3-10.6-18.3-23.2 0-11.6 9-20.5 23-20.5 9.8 0 16.3 3.4 21.2 12l-9.1 5.8c-2.8-4.8-6.1-6.9-12.1-6.9-4.8 0-8 3-8 6.6 0 4.6 3.1 6.5 10 9.5l3.8 1.7c13.1 5.6 19.5 11.2 19.5 24 0 13.9-10.9 21.5-25.7 21.5-14.4 0-22.7-7.2-26.9-15.6l9.4-4.3z"/></svg> JavaScript</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><g fill="#61DAFB"><circle cx="64" cy="64" r="11.4"/><path d="M107.3 45.2c-2.2-.8-4.5-1.6-6.9-2.3.6-2.4 1.1-4.8 1.5-7.1 2.1-13.2-.2-22.5-6.6-26.1-1.9-1.1-4-1.6-6.4-1.6-7 0-15.9 5.2-24.9 13.9-9-8.7-17.9-13.9-24.9-13.9-2.4 0-4.5.5-6.4 1.6-6.4 3.7-8.7 13-6.6 26.1.4 2.3.9 4.7 1.5 7.1-2.4.7-4.7 1.4-6.9 2.3C8.2 52 1.4 61.4 1.4 64s6.8 12 19.3 18.8c2.2.8 4.5 1.6 6.9 2.3-.6 2.4-1.1 4.8-1.5 7.1-2.1 13.2.2 22.5 6.6 26.1 1.9 1.1 4 1.6 6.4 1.6 7.1 0 16-5.2 24.9-13.9 9 8.7 17.9 13.9 24.9 13.9 2.4 0 4.5-.5 6.4-1.6 6.4-3.7 8.7-13 6.6-26.1-.4-2.3-.9-4.7-1.5-7.1 2.4-.7 4.7-1.4 6.9-2.3 12.5-6.8 19.3-16.2 19.3-18.8s-6.8-12-19.3-18.8z"/></g></svg> React</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path d="M64 0C28.7 0 0 28.7 0 64s28.7 64 64 64 64-28.7 64-64S99.3 0 64 0zm24.6 92.5L46.8 38.3h8.9l33.4 44.8v9.4zm-9.3-39.6L46.8 83.2V38.3h9.3v34.4l23.2-33.1z" fill="#000"/></svg> Next.js</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#3178C6" d="M0 0h128v128H0z"/><path fill="#fff" d="M115.3 103.7c0 4.8-1.5 8.7-4.5 11.5-3 2.8-7.3 4.2-12.8 4.2-4.1 0-7.7-.8-10.9-2.3-3.2-1.6-5.8-3.8-7.8-6.6l7.4-5.9c1.6 2.2 3.5 3.9 5.8 5.1 2.3 1.2 4.7 1.8 7.3 1.8 2.6 0 4.6-.6 5.9-1.7 1.3-1.1 2-2.7 2-4.6 0-1.4-.4-2.6-1.3-3.6-.9-.9-2.2-1.7-3.9-2.4-1.7-.7-3.7-1.4-6-2.1-3.6-1.1-6.7-2.3-9.3-3.6-2.6-1.3-4.7-3-6.2-5.1-1.5-2.1-2.3-4.8-2.3-8.1 0-3.3.9-6.2 2.7-8.7 1.8-2.5 4.3-4.4 7.5-5.8 3.2-1.4 7-2.1 11.2-2.1 3.9 0 7.4.7 10.4 2.1 3 1.4 5.5 3.3 7.3 5.7l-6.8 6c-1.4-1.7-3-3-4.9-3.9-1.9-.9-4-1.4-6.3-1.4-2.3 0-4.1.5-5.4 1.5-1.3 1-1.9 2.3-1.9 4 0 1.3.4 2.4 1.3 3.3.9.9 2.1 1.7 3.8 2.3 1.6.7 3.6 1.3 5.9 2 3.7 1.2 6.9 2.4 9.5 3.7 2.6 1.3 4.7 3 6.2 5.1 1.5 2 2.3 4.7 2.3 8.1zM64 45.4H47.1v65.1H34.4V45.4H17.5V35.1H64v10.3z"/></svg> TypeScript</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#38BDF8" d="M64 32c-17.1 0-27.4 8.6-30.9 25.7 6.9-8.6 14.6-11.1 23.1-7.7 4.9 2 8.4 5.5 12.3 9.5 6.3 6.4 13.6 13.8 29.7 13.8 17.1 0 27.4-8.6 30.9-25.7-6.9 8.6-14.6 11.1-23.1 7.7-4.9-2-8.4-5.5-12.3-9.5C87.4 39.4 80.1 32 64 32z"/></svg> Tailwind CSS</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#646CFF" d="M123.6 19.5L67.7 122.9c-1.3 2.4-4.7 2.4-6 0L5.8 19.5c-1.5-2.7.9-5.9 3.9-5.2l53 11.7c.8.2 1.6.2 2.4 0l54.6-11.7c3.1-.7 5.5 2.5 3.9 5.2z"/><path fill="#FFD62E" d="M88.7 13.6L47.5 56.8c-.8.8-.4 2.2.7 2.4l17.7 3.5c1.1.2 1.6 1.5.9 2.4L37.1 103c-.9 1.1 0 2.8 1.4 2.5l56.8-15.4c1.1-.3 1.6-1.5 1-2.4l-14-22.3c-.6-1 0-2.3 1.1-2.5l22.7-3.9c1.4-.2 2-2 .9-2.8L88.7 13.6z"/></svg> Vite</span>
-                        </div>
-                    </div>
-
-                    <!-- Column 2: Backend -->
-                    <div class="skill-compact-col">
-                        <h4>Backend</h4>
-                        <div class="skill-chips-row-compact">
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#007396" d="M47.2 87.2s-4.3 2.5 3 3.3c8.9 1 15-1 26.6-8.3 0 0-16.1 4.7-29.6 5zM44.4 73.1s-5 3.7 2.3 4.3c9.5.8 19-1.2 32.7-10.6 0 0-19.1 5.3-35 6.3zM60.6 55.4c6.3 7.2 1.4 12.3-5.2 18 10.3-6.5 17.5-12.7 12-19-4.8-5.6-14-9.3-6.8-19.8-13.6 11.2-6.5 13.4 0 20.8z"/><path fill="#ED8B00" d="M83.4 92.5c12.2-6.8 16.5-13.9 16.5-13.9s-3.5 2.5-9.8 4.3c-7 2-15.4 2.8-23.7 2.8-15.3 0-25-3.3-25-3.3s3 2.8 11 4.3c11.5 2 21.8 1.4 31-4.2z"/></svg> Java</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#6DB33F" d="M120.7 42.6L68.5 12.5c-2.8-1.6-6.3-1.6-9.1 0L7.2 42.6c-2.8 1.6-4.6 4.7-4.6 8v60.2c0 3.3 1.8 6.4 4.6 8l52.2 30.1c2.8 1.6 6.3 1.6 9.1 0l52.2-30.1c2.8-1.6 4.6-4.7 4.6-8V50.6c0-3.3-1.8-6.4-4.6-8z"/></svg> Spring Boot</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#339933" d="M64 8l52 30v60L64 128 12 98V38L64 8zm0 18.5L25 49v44l39 22.5 39-22.5V49L64 26.5z"/></svg> Node.js</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#fff" d="M0 0h128v128H0z" opacity="0"/><path d="M116.5 98.3l-28.9-42.8 27.2-40.3h-17.5l-19.1 29.4-19.1-29.4H41.6l27.2 40.3-28.9 42.8h17.8l20.5-31.5 20.5 31.5h17.3zM32 98.3V15.2H15v83.1H32z" fill="#000"/></svg> Express</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#336791" d="M63.5 12.8c-2.3 0-4.5.3-6.6.8-9.8 2.5-17.1 9.8-21.2 18.6-2.5 5.5-3.8 11.8-3.8 18.4 0 5.2.8 10.3 2.5 15 2 5.5 5 10.3 9 14.3 2.3 2.3 4.8 4.3 7.6 5.8v29.5l14-8.3v-20c2.8.5 5.5.8 8.5.8 13 0 24.8-5.3 33.3-13.8 8.5-8.5 13.8-20.3 13.8-33.3.1-15.3-7.2-27.8-17.1-37.8-6-5-12.8-8-20-10z"/></svg> PostgreSQL</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#3ECF8E" d="M69.8 123.6c-2.5 3.3-7.8 1.5-7.8-2.6V74.4H10.6c-4.4 0-6.8-5.2-3.9-8.5L64.4 4.5c2.5-3.3 7.8-1.5 7.8 2.6V53.7h51.4c4.4 0 6.8 5.2 3.9 8.5L69.8 123.6z"/></svg> Supabase</span>
-                            <span class="skill-chip-compact">REST APIs</span>
-                        </div>
-                    </div>
-
-                    <!-- Column 3: Herramientas & Mobile -->
-                    <div class="skill-compact-col">
-                        <h4>Herramientas & Mobile</h4>
-                        <div class="skill-chips-row-compact">
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#F05032" d="M122.7 57.3L70.7 5.3c-3-3-8-3-11 0L48 17c-2.3 2.3-2.6 5.8-1 8.5l14 14c-1.8 3-.8 7 2.2 9 1.7 1 3.7 1.4 5.6 1l12.4 12.4c.4 1.9 0 3.9-1 5.6-2 3-1 8 2.2 9 3 2 7 1 9-2.2 1.6-2.5 1.6-5.8 0-8.3l-12-12c.4-1.9 0-3.9-1-5.6 1-1.3 2.2-2.3 3.6-3L100 66c2.7 1.6 6.2 1.3 8.5-1l14.2-14.2c3-3 3-8 0-11z"/></svg> Git & GitHub</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><path fill="#000" d="M64.002 8.576L128 119.424H0z"/></svg> Vercel</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><circle cx="64" cy="64" r="64" fill="#FF6C37"/><path fill="#fff" d="M96 64c0 17.67-14.33 32-32 32S32 81.67 32 64s14.33-32 32-32 32 14.33 32 32zm-32-20a20 20 0 100 40 20 20 0 000-40z"/></svg> Postman</span>
-                            <span class="skill-chip-compact"><svg viewBox="0 0 128 128" width="14" height="14"><rect width="128" height="128" rx="16" fill="#000"/><path fill="#fff" d="M31.5 25.5h65a6 6 0 0 1 6 6v65a6 6 0 0 1-6 6h-65a6 6 0 0 1-6-6v-65a6 6 0 0 1 6-6zm8.5 15v47h49V40.5H40zm7 7h35v5H47v-5zm0 10h35v5H47v-5zm0 10h20v5H47v-5z"/></svg> Notion</span>
-                            <span class="skill-chip-compact primary-compact">React Native & Expo</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-<!-- Proyectos Destacados Section (Interactive Carousel) -->
-        <section id="proyectos" class="section">
-            <div class="container">
-                <div class="section-title-wrap">
-                    <h2 class="section-title">Proyectos <span class="accent-line">Destacados</span></h2>
-                    <p class="section-subtitle">Explorá mis proyectos interactuando con el visor dinámico</p>
-                </div>
-
-                <div class="filter-bar">
-                    <button class="filter-btn active" data-filter="all">Todos</button>
-                    <button class="filter-btn" data-filter="web">Web</button>
-                    <button class="filter-btn" data-filter="mobile">Mobile</button>
-                    <button class="filter-btn" data-filter="fullstack">Fullstack</button>
-                </div>
-
-                <!-- Carousel Component -->
-                <div class="carousel-wrapper">
-                    <button class="carousel-control prev" id="carouselPrevBtn" aria-label="Anterior">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                    </button>
-
-                    <div class="carousel-viewport" id="carouselViewport">
-                        <div class="carousel-track" id="carouselTrack">
-                            
-                            <!-- Slide 1: MODKEY -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="0">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">modkey-one.vercel.app</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/modkey.png" alt="MODKEY E-Commerce" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Ecommerce</span>
-                                            <span class="badge-cat purple">Full Stack</span>
-                                        </div>
-                                        <h3 class="slide-title">MODKEY</h3>
-                                        <p class="slide-desc">Plataforma e-commerce completa con sintetizador interactivo de audio en tiempo real y osciloscopio renderizado en Canvas.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Web Audio API & Processing</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Carrito de compras & Checkout</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>Next.js 15</span>
-                                            <span>React 19</span>
-                                            <span>Web Audio API</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://modkey-one.vercel.app/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/modkey" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                                                        <!-- Slide 2: Emiliano Custom Shop -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="1">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">www.emilianocustomshop.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/emiliano-custom-shop.jpg" alt="Emiliano Custom Shop" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Ecommerce</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">Emiliano Custom Shop</h3>
-                                        <p class="slide-desc">E-commerce oficial y catálogo interactivo de estética vehicular, detailing e iluminación LED de alto rendimiento.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Catálogo interactivo con filtros por categoría</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Carrito de compras y checkout optimizado</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React</span>
-                                            <span>Vite</span>
-                                            <span>Tailwind CSS</span>
-                                            <span>E-Commerce</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://www.emilianocustomshop.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/emiliano-custom-shop" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 3: APR Neumáticos -->
-                            <article class="carousel-slide" data-category="web" data-index="2">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">aprneumaticos.vercel.app</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/apr-neumaticos.png" alt="APR Neumáticos" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Catálogo</span>
-                                            <span class="badge-cat">Gestión</span>
-                                        </div>
-                                        <h3 class="slide-title">APR Neumáticos</h3>
-                                        <p class="slide-desc">Catálogo comercial de neumáticos con actualización masiva vía planillas Excel (SheetJS) y soporte PWA offline.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Carga automatizada desde Excel</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Progressive Web App instalable</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React 18</span>
-                                            <span>SheetJS</span>
-                                            <span>PWA</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://aprneumaticos.vercel.app/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/apr-neumaticos" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 4: Resumatch AI -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="3">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">resumatch-dusky.vercel.app</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/resumatch.png" alt="Resumatch AI" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat purple">IA Generativa</span>
-                                            <span class="badge-cat blue">Full Stack</span>
-                                        </div>
-                                        <h3 class="slide-title">Resumatch AI</h3>
-                                        <p class="slide-desc">Auditor inteligente de CVs en PDF conectado con la API de Gemini 2.5 para optimización frente a filtros ATS.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Análisis semántico Gemini AI</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Backend en FastAPI / Python</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>FastAPI</span>
-                                            <span>React</span>
-                                            <span>Gemini AI</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://resumatch-dusky.vercel.app/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/guita" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 5: GUITA -->
-                            <article class="carousel-slide" data-category="mobile" data-index="4">
-                                <div class="slide-card">
-                                    <div class="slide-media mobile-bg">
-                                        <div class="slide-phone-wrap">
-                                            <div class="phone-notch"></div>
-                                            <img src="assets/guita-screen.png" alt="GUITA Mobile App" class="slide-phone-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat green">Finanzas</span>
-                                            <span class="badge-cat purple">Mobile (Aprendizaje)</span>
-                                        </div>
-                                        <h3 class="slide-title">GUITA</h3>
-                                        <p class="slide-desc">App móvil nativa para control financiero personal, presupuestos por categoría y almacenamiento local SQLite 100% privado.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> React Native & Expo SDK 52</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Persistencia local SQLite</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React Native</span>
-                                            <span>Expo SDK 52</span>
-                                            <span>SQLite</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://github.com/Agus1676/guita" target="_blank" class="btn-card-primary">Ver Repositorio</a>
-                                            </div>
-                                    </div>
-                                </div>
-                            </article>
-                            <!-- Slide 6: VILLA MONTE SEGUROS -->
-                            <article class="carousel-slide" data-category="web" data-index="5">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">www.villamonteseguros.com</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/villamonte.jpg" alt="Villa Monte Seguros" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                             <span class="badge-cat blue">Web</span>
-                                             <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">Villa Monte Seguros</h3>
-                                        <p class="slide-desc">Landing page corporativa para productor de seguros patrimoniales con cotizador integrado y optimización de velocidad de carga.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Diseño responsivo premium</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Integración directa con WhatsApp</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>HTML5</span>
-                                            <span>CSS3</span>
-                                            <span>JavaScript</span>
-                                            <span>Mobile First</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://www.villamonteseguros.com/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 7: Joker´s Suplementos Deportivos -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="6">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">www.jokerssuplementosdeportivos.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/jokers.png" alt="Joker´s Suplementos Deportivos" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Ecommerce</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">Joker´s Suplementos</h3>
-                                        <p class="slide-desc">E-commerce oficial de suplementos deportivos con catálogo interactivo, carrito de compras, gestión de stock y checkout por WhatsApp.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Catálogo interactivo con filtros por categoría</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Carrito de compras y checkout directo</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React 19</span>
-                                            <span>Vite</span>
-                                            <span>Firebase</span>
-                                            <span>E-Commerce</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://www.jokerssuplementosdeportivos.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/jokers-suplementos-deportivos" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 8: Alta Mare Hotel & Suites -->
-                            <article class="carousel-slide" data-category="web" data-index="7">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">hotelaltamare.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/altamare.png" alt="Alta Mare Hotel & Suites" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Web</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">Alta Mare Hotel & Suites</h3>
-                                        <p class="slide-desc">Sitio web y plataforma de reservas para hotel frente al mar en Necochea con catálogo de suites, microcine y atención 24h.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Plataforma de reservas directas</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Diseño responsivo y SEO local</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>HTML5</span>
-                                            <span>CSS3</span>
-                                            <span>JavaScript</span>
-                                            <span>SEO Local</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://hotelaltamare.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/altamare-hotel" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 9: Horacio Loria Propiedades -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="8">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">horacioloriainmobiliaria.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/horacioloria.png" alt="Horacio Loria Propiedades" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Inmobiliaria</span>
-                                            <span class="badge-cat purple">Full Stack</span>
-                                        </div>
-                                        <h3 class="slide-title">Horacio Loria Propiedades</h3>
-                                        <p class="slide-desc">Plataforma inmobiliaria full-stack para alquileres temporales y ventas en Necochea y Quequén con buscador avanzado, colecciones y panel de gestión.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Buscador avanzado por fechas, zona y tipología</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> API REST con Express, Prisma ORM y panel JWT</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React</span>
-                                            <span>TypeScript</span>
-                                            <span>Express</span>
-                                            <span>Prisma ORM</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://horacioloriainmobiliaria.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/horacio-loria-propiedades" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 10: Hotel 3 Reyes -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="9">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">tresreyeshotel.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/tresreyeshotel.png" alt="Hotel 3 Reyes" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Hotelería</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">Hotel 3 Reyes</h3>
-                                        <p class="slide-desc">Sitio web oficial y motor de consultas de disponibilidad para hotel boutique en Necochea, con galería interactiva, experiencia inmersiva y reserva directa.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Motor de consulta por check-in, check-out y huéspedes</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Arquitectura moderna con Next.js y Supabase</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>Next.js</span>
-                                            <span>TypeScript</span>
-                                            <span>Supabase</span>
-                                            <span>Tailwind CSS</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://tresreyeshotel.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/hotel-3-reyes" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 11: Grand Line TCG -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="10">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">grandlinetcg.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/grandlinetcg.png" alt="Grand Line TCG" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Ecommerce</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">Grand Line TCG</h3>
-                                        <p class="slide-desc">E-commerce especializado en cartas coleccionables Pokémon y One Piece TCG, Booster Boxes selladas y cartas graduadas con stock verificado en tiempo real.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Cotización multimoneda USD/ARS y stock real</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Persistencia full-stack con Supabase y Neon</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React</span>
-                                            <span>TypeScript</span>
-                                            <span>Supabase</span>
-                                            <span>Neon Postgres</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://grandlinetcg.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/grandline-tcg" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 12: NFG Voiceover -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="11">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">nfgvoiceover.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/nfgvoiceover.png" alt="NFG Voiceover" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Web App</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">NFG Voiceover</h3>
-                                        <p class="slide-desc">Plataforma bilingüe (ES/EN) para locutor profesional y actor de voz con reproductor interactivo de demos, portfolio audiovisual y reserva de sesiones.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Streaming de demos alojados en Vercel Blob</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Soporte multi-idioma ES/EN y Neon Postgres</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React</span>
-                                            <span>TypeScript</span>
-                                            <span>Neon Postgres</span>
-                                            <span>Vercel Blob</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://nfgvoiceover.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 13: Suplementos Top -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="12">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">suplementostop.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/suplementostop.png" alt="Suplementos Top" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Ecommerce</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">Suplementos Top</h3>
-                                        <p class="slide-desc">Tienda online oficial de nutrición deportiva en Recoleta con buscador instantáneo, promociones por medio de pago, carrito y gestión de inventario.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Catálogo dinámico con stock en tiempo real</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Checkout ágil con retiro en local o envío nacional</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React</span>
-                                            <span>TypeScript</span>
-                                            <span>Supabase</span>
-                                            <span>Neon Postgres</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://suplementostop.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/suplementos-top" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 14: Suplementos Chivilcoy -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="13">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">suplementoschivil.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/suplementoschivil.png" alt="Suplementos Chivilcoy" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Ecommerce</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">Suplementos Chivilcoy</h3>
-                                        <p class="slide-desc">E-commerce de nutrición deportiva con filtrado por marcas y objetivos físicos, guía nutricional integrada, stock en tiempo real y pedidos directos.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Sincronización de productos y stock en Supabase</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Buscador predictivo y carrito persistente</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React</span>
-                                            <span>Vite</span>
-                                            <span>Supabase</span>
-                                            <span>E-Commerce</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://suplementoschivil.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 15: Azkaban Store -->
-                            <article class="carousel-slide" data-category="web" data-index="14">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">azkabanstore.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/azkabanstore.png" alt="Azkaban Store" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Ecommerce</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">Azkaban Store</h3>
-                                        <p class="slide-desc">Tienda online de indumentaria deportiva y streetwear con catálogo filtrable por colecciones y talles, carrito interactivo y envíos a todo el país.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Selector de variantes, talles y colecciones</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Carrito de compras optimizado para mobile</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React</span>
-                                            <span>Vite</span>
-                                            <span>React Router</span>
-                                            <span>E-Commerce</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://azkabanstore.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/azkaban-store" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 16: Hotel Los Mirasoles -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="15">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">hotellosmirasoles.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/hotellosmirasoles.png" alt="Hotel Los Mirasoles" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Hotelería</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">Hotel Los Mirasoles</h3>
-                                        <p class="slide-desc">Sitio web editorial y cotizador online de estadías para hotel frente al mar en Necochea, con catálogo de habitaciones, servicios y disponibilidad directa.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Cotizador interactivo de estadías y huéspedes</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Backend serverless con Neon Postgres y SEO local</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React</span>
-                                            <span>TypeScript</span>
-                                            <span>Neon Postgres</span>
-                                            <span>Tailwind CSS</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://hotellosmirasoles.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/hotel-mirasoles" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <!-- Slide 17: DYD Hotel -->
-                            <article class="carousel-slide" data-category="web fullstack" data-index="16">
-                                <div class="slide-card">
-                                    <div class="slide-media">
-                                        <div class="slide-browser-top">
-                                            <div class="dots"><span></span><span></span><span></span></div>
-                                            <span class="url-text">dydhotel.com.ar</span>
-                                        </div>
-                                        <div class="slide-img-wrap">
-                                            <img src="assets/dydhotel.png" alt="DYD Hotel" class="slide-img">
-                                        </div>
-                                    </div>
-                                    <div class="slide-info">
-                                        <div class="slide-badges">
-                                            <span class="badge-cat blue">Hotelería</span>
-                                            <span class="badge-cat purple">Freelance</span>
-                                        </div>
-                                        <h3 class="slide-title">DYD Hotel</h3>
-                                        <p class="slide-desc">Plataforma web contemporánea para hotel en Villa Díaz Vélez con reserva directa sin comisiones, selector interactivo de categorías y gestión en Supabase.</p>
-                                        
-                                        <div class="slide-highlights">
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Motor de consulta directa por fechas y categoría</div>
-                                            <div class="sh-item"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4f46e5" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Animaciones fluidas con Framer Motion y Supabase</div>
-                                        </div>
-                                        
-                                        <div class="slide-tags">
-                                            <span>React</span>
-                                            <span>TypeScript</span>
-                                            <span>Supabase</span>
-                                            <span>Framer Motion</span>
-                                        </div>
-                                        <div class="slide-actions">
-                                            <a href="https://dydhotel.com.ar/" target="_blank" class="btn-card-primary">Ver Sitio Web</a>
-                                            <a href="https://github.com/Agus1676/hotel-dyd" target="_blank" class="btn-card-outline">Código</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-
-
-                        </div>
-                    </div>
-
-                    <button class="carousel-control next" id="carouselNextBtn" aria-label="Siguiente">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                    </button>
-                </div>
-
-                <!-- Indicators & Dots -->
-                <div class="carousel-pagination" id="carouselDots">
-                    <!-- Dots generated dynamically via JS -->
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Contacto Section -->
-        <section id="contacto" class="section bg-light-alt">
-            <div class="container">
-                <div class="section-title-wrap">
-                    <h2 class="section-title">Contacto <span class="accent-line">Directo</span></h2>
-                    <p class="section-subtitle">¿Querés armar un proyecto o sumar un desarrollador a tu equipo? Escribime.</p>
-                </div>
-
-                <div class="contact-grid">
-                    <!-- Left: Info & Direct Links -->
-                    <div class="contact-info-card">
-                        <h3>Hablemos de tu proyecto</h3>
-                        <p>Estoy disponible para posiciones Full Stack, proyectos freelance y colaboraciones. Si tenés una idea o propuesta, mandame un mensaje.</p>
-                        
-                        <div class="contact-methods-list">
-                            <div class="cm-item">
-                                <div class="cm-icon">
-                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-                                </div>
-                                <div>
-                                    <span class="cm-label">Email Directo</span>
-                                    <a href="mailto:agustinpollanceo@gmail.com" class="cm-val">agustinpollanceo@gmail.com</a>
-                                </div>
-                            </div>
-
-                            <div class="cm-item">
-                                <div class="cm-icon">
-                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                                </div>
-                                <div>
-                                    <span class="cm-label">LinkedIn</span>
-                                    <a href="https://www.linkedin.com/in/agustinpollan/" target="_blank" class="cm-val">linkedin.com/in/agustinpollan</a>
-                                </div>
-                            </div>
-
-                            <div class="cm-item">
-                                <div class="cm-icon">
-                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-                                </div>
-                                <div>
-                                    <span class="cm-label">GitHub</span>
-                                    <a href="https://github.com/Agus1676" target="_blank" class="cm-val">github.com/Agus1676</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Form -->
-                    <div class="contact-form-card">
-                        <form id="contactForm" class="contact-form">
-                            <div class="form-group">
-                                <label for="contactName">Tu Nombre</label>
-                                <input type="text" id="contactName" name="name" placeholder="Ej: Martin Gomez" required class="form-input">
-                            </div>
-                            <div class="form-group">
-                                <label for="contactEmail">Tu Email</label>
-                                <input type="email" id="contactEmail" name="email" placeholder="nombre@empresa.com" required class="form-input">
-                            </div>
-                            <div class="form-group">
-                                <label for="contactMessage">Mensaje</label>
-                                <textarea id="contactMessage" name="message" rows="4" placeholder="Hola Agustin, quisiera consultar por..." required class="form-input"></textarea>
-                            </div>
-                            <button type="submit" class="btn-submit-form" id="contactSubmitBtn">Enviar Mensaje</button>
-                            <div id="contactFormSuccess" style="display:none; color: #10b981; font-weight: 600; font-size: 0.9rem; margin-top: 10px;">Mensaje enviado con éxito. ¡Gracias por contactarme!</div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Drawer for interactive demos -->
-    <div class="demo-drawer" id="demoDrawer">
-        <div class="demo-drawer-header">
-            <span class="demo-drawer-title">Demo Interactivo</span>
-            <button class="close-drawer-btn" id="closeDrawerBtn">&times;</button>
-        </div>
-        <div class="demo-drawer-body" id="demoDrawerBody">
-            <!-- Content loaded dynamically via app.js -->
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="main-footer-light">
-        <div class="container footer-container">
-            <p>&copy; 2026 Agustin Pollan. Todos los derechos reservados.</p>
         </div>
     </footer>
 
-    <!-- JS -->
     <script type="module" src="app.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
 </body>
 </html>

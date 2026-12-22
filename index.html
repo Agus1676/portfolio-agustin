@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agustín Pollán — Full Stack Developer | Web, E-Commerce & AI Automation</title>
-    <meta name="description" content="Full Stack Developer en Argentina. Desarrollo de tiendas online con stock en tiempo real, motores de reserva directa, software a medida y automatizaciones con IA y n8n.">
+    <meta name="description" content="Full Stack Developer en Argentina. Desarrollo de tiendas online con stock en tiempo real, motores de reserva directa, software a medida y automatizaciones con inteligencia artificial.">
     <meta name="theme-color" content="#06070a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,11 +36,11 @@
                     <a href="#contacto" class="nav-cta" data-i18n="nav.cta">Consultar proyecto</a>
                 </nav>
 
-                <button type="button" class="lang-switch" id="langSwitch" aria-label="Switch language / Cambiar idioma">
-                    <span class="lang-opt is-active" data-lang-indicator="es">ES</span>
-                    <span class="lang-sep" aria-hidden="true">/</span>
-                    <span class="lang-opt" data-lang-indicator="en">EN</span>
-                </button>
+                <div class="lang-segmented" id="langSwitch" role="group" aria-label="Idioma / Language">
+                    <span class="lang-thumb" aria-hidden="true"></span>
+                    <button type="button" class="lang-seg-btn is-active" data-lang-btn="es" aria-pressed="true">ES</button>
+                    <button type="button" class="lang-seg-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+                </div>
 
                 <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú">
                     <span></span>
@@ -61,7 +61,7 @@
             <div class="shell hero-grid">
                 <div class="hero-copy">
                     <h1 class="hero-headline" data-i18n="hero.headline">Desarrollo web a medida, e-commerce y automatización con IA.</h1>
-                    <p class="hero-subcopy" data-i18n="hero.subcopy">Construimos tiendas con stock en tiempo real, sistemas de reserva directa sin comisiones y agentes inteligentes en n8n para negocios que operan todos los días.</p>
+                    <p class="hero-subcopy" data-i18n="hero.subcopy">Construimos tiendas con stock en tiempo real, sistemas de reserva directa sin comisiones y asistentes inteligentes con IA para negocios que operan todos los días.</p>
 
                     <div class="hero-actions">
                         <a href="#contacto" class="btn-primary" data-i18n="hero.ctaPrimary">Solicitar presupuesto</a>
@@ -435,7 +435,7 @@
         </section>
 
         <!-- ================================================================
-             CAPABILITIES / SERVICES (Now with AI Automation & n8n Chatbots)
+             CAPABILITIES / SERVICES
              ================================================================ -->
         <section id="capacidades" class="section-block cv-section">
             <div class="shell asymmetric-split">
@@ -461,8 +461,8 @@
                     </article>
 
                     <article class="capability-block">
-                        <h3 data-i18n="services.s4.title">Automatización con IA, agentes y chatbots (n8n)</h3>
-                        <p data-i18n="services.s4.desc">Asistentes conversacionales con inteligencia artificial integrados a tu web, agenda y base de datos. Flujos automatizados en n8n para atender consultas las 24 horas, calificar clientes potenciales, consultar disponibilidad o stock y eliminar tareas manuales repetitivas.</p>
+                        <h3 data-i18n="services.s4.title">Automatización con IA, agentes y chatbots</h3>
+                        <p data-i18n="services.s4.desc">Asistentes conversacionales con inteligencia artificial integrados a tu web, agenda y base de datos. Flujos automatizados a medida para atender consultas las 24 horas, calificar clientes potenciales, consultar disponibilidad o stock y eliminar tareas manuales repetitivas.</p>
                     </article>
                 </div>
             </div>
@@ -536,7 +536,7 @@
                         <select id="projectType" name="project_type">
                             <option value="E-Commerce / Tienda Online" data-i18n="form.optEcommerce">E-Commerce / Tienda Online con stock</option>
                             <option value="Hotelería / Inmobiliaria / Reservas" data-i18n="form.optHospitality">Plataforma para Hotelería o Inmobiliaria</option>
-                            <option value="Automatización con IA / Chatbot n8n" data-i18n="form.optAutomation">Automatización con IA / Chatbot Inteligente (n8n)</option>
+                            <option value="Automatización con IA / Chatbot Inteligente" data-i18n="form.optAutomation">Automatización con IA / Chatbot Inteligente</option>
                             <option value="Sitio Web Corporativo" data-i18n="form.optCorporate">Sitio Web Institucional a Medida</option>
                             <option value="Sistema / Software Comercial" data-i18n="form.optCustom">Sistema o Aplicación Web Personalizada</option>
                         </select>

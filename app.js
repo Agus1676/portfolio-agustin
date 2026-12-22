@@ -13,7 +13,7 @@ const I18N = {
         'nav.process': 'Proceso',
         'nav.cta': 'Consultar proyecto',
         'hero.headline': 'Desarrollo web a medida, e-commerce y automatización con IA.',
-        'hero.subcopy': 'Construimos tiendas con stock en tiempo real, sistemas de reserva directa sin comisiones y agentes inteligentes en n8n para negocios que operan todos los días.',
+        'hero.subcopy': 'Construimos tiendas con stock en tiempo real, sistemas de reserva directa sin comisiones y asistentes inteligentes con IA para negocios que operan todos los días.',
         'hero.ctaPrimary': 'Solicitar presupuesto',
         'hero.ctaSecondary': 'Explorar trabajos',
         'hero.tagRealEstate': 'Inmobiliaria',
@@ -65,8 +65,8 @@ const I18N = {
         'services.s2.desc': 'Canales propios de consulta y reserva directa para captar clientes sin entregar margen a plataformas intermediarias. Cotizadores de estadía por fechas, filtros avanzados de propiedades y posicionamiento local en Google.',
         'services.s3.title': 'Aplicaciones web y software a medida',
         'services.s3.desc': 'Portales autogestionables, reproductores multimedia en la nube, paneles administrativos con control de acceso y bases de datos PostgreSQL diseñadas específicamente alrededor de tu flujo de trabajo.',
-        'services.s4.title': 'Automatización con IA, agentes y chatbots (n8n)',
-        'services.s4.desc': 'Asistentes conversacionales con inteligencia artificial integrados a tu web, agenda y base de datos. Flujos automatizados en n8n para atender consultas las 24 horas, calificar clientes potenciales, consultar disponibilidad o stock y eliminar tareas manuales repetitivas.',
+        'services.s4.title': 'Automatización con IA, agentes y chatbots',
+        'services.s4.desc': 'Asistentes conversacionales con inteligencia artificial integrados a tu web, agenda y base de datos. Flujos automatizados a medida para atender consultas las 24 horas, calificar clientes potenciales, consultar disponibilidad o stock y eliminar tareas manuales repetitivas.',
         'process.heading': 'Proceso de trabajo',
         'process.summary': 'Trato directo de principio a fin con quien diseña, programa y pone en marcha tu sistema.',
         'process.p1.title': 'Relevamiento y arquitectura',
@@ -85,7 +85,7 @@ const I18N = {
         'form.typeLabel': 'Tipo de desarrollo',
         'form.optEcommerce': 'E-Commerce / Tienda Online con stock',
         'form.optHospitality': 'Plataforma para Hotelería o Inmobiliaria',
-        'form.optAutomation': 'Automatización con IA / Chatbot Inteligente (n8n)',
+        'form.optAutomation': 'Automatización con IA / Chatbot Inteligente',
         'form.optCorporate': 'Sitio Web Institucional a Medida',
         'form.optCustom': 'Sistema o Aplicación Web Personalizada',
         'form.detailsLabel': 'Detalles y objetivos del proyecto',
@@ -109,7 +109,7 @@ const I18N = {
         'nav.process': 'Process',
         'nav.cta': 'Start a project',
         'hero.headline': 'Custom web engineering, e-commerce, and AI automation.',
-        'hero.subcopy': 'Building real-time inventory stores, zero-commission direct booking engines, and intelligent n8n AI agents for businesses operating every day.',
+        'hero.subcopy': 'Building real-time inventory stores, zero-commission direct booking engines, and custom AI agents for businesses operating every day.',
         'hero.ctaPrimary': 'Request a quote',
         'hero.ctaSecondary': 'Explore projects',
         'hero.tagRealEstate': 'Real Estate',
@@ -161,8 +161,8 @@ const I18N = {
         'services.s2.desc': 'Dedicated inquiry and direct booking channels that capture guests and tenants without giving away margin to third-party marketplaces. Date-based stay estimators, property filters, and local Google SEO.',
         'services.s3.title': 'Custom web applications & business software',
         'services.s3.desc': 'Self-managed portals, cloud media players, role-based admin dashboards, and PostgreSQL databases tailored around your exact operational workflow.',
-        'services.s4.title': 'AI automation, agents & smart chatbots (n8n)',
-        'services.s4.desc': 'Conversational AI assistants wired directly into your website, calendar, and database. Automated n8n workflows that answer customer inquiries 24/7, qualify leads, check live stock or availability, and eliminate repetitive manual work.',
+        'services.s4.title': 'AI automation, agents & smart chatbots',
+        'services.s4.desc': 'Conversational AI assistants wired directly into your website, calendar, and database. Custom automated workflows that answer customer inquiries 24/7, qualify leads, check live stock or availability, and eliminate repetitive manual work.',
         'process.heading': 'How we work',
         'process.summary': 'Direct communication from day one with the developer designing, engineering, and shipping your platform.',
         'process.p1.title': 'Discovery & architecture',
@@ -181,7 +181,7 @@ const I18N = {
         'form.typeLabel': 'Development type',
         'form.optEcommerce': 'E-Commerce / Online Store with live stock',
         'form.optHospitality': 'Hospitality or Real Estate Platform',
-        'form.optAutomation': 'AI Automation / Smart Chatbot (n8n)',
+        'form.optAutomation': 'AI Automation / Smart Chatbot',
         'form.optCorporate': 'Custom Corporate Website',
         'form.optCustom': 'Custom Web Application / Software',
         'form.detailsLabel': 'Project details & goals',
@@ -228,13 +228,17 @@ document.addEventListener('DOMContentLoaded', () => {
 // 0. Instant ES / EN Bilingual Switcher
 // --------------------------------------------------------------------------
 function initLanguageSwitcher(refreshLedgerPreview) {
-    const langBtn = document.getElementById('langSwitch');
-    const indicators = document.querySelectorAll('[data-lang-indicator]');
+    const langGroup = document.getElementById('langSwitch');
+    const langBtns = document.querySelectorAll('[data-lang-btn]');
 
     function applyLanguage(lang) {
         currentLang = lang;
         document.documentElement.lang = lang === 'en' ? 'en' : 'es-AR';
         document.title = t('meta.title');
+
+        if (langGroup) {
+            langGroup.setAttribute('data-active-lang', lang);
+        }
 
         document.querySelectorAll('[data-i18n]').forEach((el) => {
             const key = el.getAttribute('data-i18n');
@@ -254,8 +258,10 @@ function initLanguageSwitcher(refreshLedgerPreview) {
             if (val) row.setAttribute('data-summary', val);
         });
 
-        indicators.forEach((ind) => {
-            ind.classList.toggle('is-active', ind.getAttribute('data-lang-indicator') === lang);
+        langBtns.forEach((btn) => {
+            const active = btn.getAttribute('data-lang-btn') === lang;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
         });
 
         if (typeof refreshLedgerPreview === 'function') {
@@ -269,11 +275,14 @@ function initLanguageSwitcher(refreshLedgerPreview) {
         }
     }
 
-    if (langBtn) {
-        langBtn.addEventListener('click', () => {
-            applyLanguage(currentLang === 'es' ? 'en' : 'es');
+    langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const targetLang = btn.getAttribute('data-lang-btn');
+            if (targetLang && targetLang !== currentLang) {
+                applyLanguage(targetLang);
+            }
         });
-    }
+    });
 
     applyLanguage(currentLang);
 }

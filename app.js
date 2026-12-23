@@ -78,6 +78,7 @@ const I18N = {
         'contact.heading': 'Contame sobre tu proyecto',
         'contact.summary': 'Completá el formulario con los detalles de tu negocio o escribime por correo. Respondo dentro de las 24 horas con un diagnóstico técnico y presupuesto estimado.',
         'contact.emailLabel': 'Correo electrónico',
+        'contact.phoneLabel': 'Teléfono',
         'form.nameLabel': 'Nombre y empresa',
         'form.namePlaceholder': 'Martín Gómez · Empresa',
         'form.emailLabel': 'Correo electrónico',
@@ -174,6 +175,7 @@ const I18N = {
         'contact.heading': 'Tell me about your project',
         'contact.summary': 'Fill out the form with your project goals or reach out via email. I reply within 24 hours with a technical roadmap and estimated quote.',
         'contact.emailLabel': 'Email',
+        'contact.phoneLabel': 'Phone',
         'form.nameLabel': 'Name & company',
         'form.namePlaceholder': 'Alex Morgan · Company',
         'form.emailLabel': 'Email address',
@@ -322,20 +324,61 @@ function initHeaderAndNav(lenis) {
     syncHeader();
     window.addEventListener('scroll', syncHeader, { passive: true });
 
-    function closeMenu() {
+    function isMobileNavMode() {
+        return window.innerWidth <= 760;
+    }
+
+    function openMenu() {
+        if (!primaryNav || !menuToggle || !isMobileNavMode()) return;
+        primaryNav.classList.add('is-open');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('nav-locked');
+        if (lenis) lenis.stop();
+        const firstLink = primaryNav.querySelector('a');
+        if (firstLink) firstLink.focus();
+    }
+
+    function closeMenu(returnFocus = false) {
         if (!primaryNav || !menuToggle) return;
+        const wasOpen = primaryNav.classList.contains('is-open');
         primaryNav.classList.remove('is-open');
         menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('nav-locked');
+        if (lenis) lenis.start();
+        if (returnFocus && wasOpen) menuToggle.focus();
     }
+
+    // Ensure menu starts closed by default at all breakpoints
+    closeMenu(false);
 
     if (menuToggle && primaryNav) {
         menuToggle.addEventListener('click', () => {
-            const open = primaryNav.classList.toggle('is-open');
-            menuToggle.setAttribute('aria-expanded', String(open));
+            if (primaryNav.classList.contains('is-open')) {
+                closeMenu(true);
+            } else {
+                openMenu();
+            }
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeMenu();
+            if (!primaryNav.classList.contains('is-open')) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeMenu(true);
+                return;
+            }
+            if (e.key === 'Tab') {
+                const focusables = [menuToggle, ...Array.from(primaryNav.querySelectorAll('a, button'))];
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
         });
 
         document.addEventListener('click', (e) => {
@@ -344,9 +387,15 @@ function initHeaderAndNav(lenis) {
                 !primaryNav.contains(e.target) &&
                 !menuToggle.contains(e.target)
             ) {
-                closeMenu();
+                closeMenu(false);
             }
         });
+
+        window.addEventListener('resize', () => {
+            if (!isMobileNavMode() && primaryNav.classList.contains('is-open')) {
+                closeMenu(false);
+            }
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -357,7 +406,7 @@ function initHeaderAndNav(lenis) {
             if (!targetEl) return;
 
             e.preventDefault();
-            closeMenu();
+            closeMenu(false);
 
             if (lenis) {
                 lenis.scrollTo(targetEl, { offset: -64 });
@@ -853,7 +902,11 @@ function initClientLedger() {
     tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
             const sector = tab.getAttribute('data-sector') || 'all';
-            tabs.forEach((t) => t.classList.toggle('is-selected', t === tab));
+            tabs.forEach((t) => {
+                const selected = t === tab;
+                t.classList.toggle('is-selected', selected);
+                t.setAttribute('aria-pressed', String(selected));
+            });
 
             let firstVisible = null;
             rows.forEach((row) => {
@@ -882,27 +935,78 @@ function initInquiryForm() {
 
     if (!form || !submitBtn || !feedback) return;
 
+    const nameInput = document.getElementById('clientName');
+    const emailInput = document.getElementById('clientEmail');
+    const detailsInput = document.getElementById('projectDetails');
+    const nameErr = document.getElementById('clientNameError');
+    const emailErr = document.getElementById('clientEmailError');
+    const detailsErr = document.getElementById('projectDetailsError');
+
+    function setFieldError(input, errEl, msg) {
+        if (!input || !errEl) return;
+        if (msg) {
+            input.setAttribute('aria-invalid', 'true');
+            errEl.textContent = msg;
+            errEl.hidden = false;
+        } else {
+            input.removeAttribute('aria-invalid');
+            errEl.textContent = '';
+            errEl.hidden = true;
+        }
+    }
+
+    [
+        [nameInput, nameErr],
+        [emailInput, emailErr],
+        [detailsInput, detailsErr]
+    ].forEach(([inp, err]) => {
+        if (inp) {
+            inp.addEventListener('input', () => setFieldError(inp, err, ''));
+        }
+    });
+
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         feedback.hidden = true;
         feedback.className = 'form-feedback';
 
-        const nameInput = document.getElementById('clientName');
-        const emailInput = document.getElementById('clientEmail');
-        const detailsInput = document.getElementById('projectDetails');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        let firstInvalid = null;
 
-        if (
-            !nameInput.value.trim() ||
-            !emailInput.value.trim() ||
-            !detailsInput.value.trim()
-        ) {
+        if (!nameInput.value.trim()) {
+            const msg = currentLang === 'en' ? 'Enter your name or company.' : 'Ingresá tu nombre o empresa.';
+            setFieldError(nameInput, nameErr, msg);
+            firstInvalid = firstInvalid || nameInput;
+        } else {
+            setFieldError(nameInput, nameErr, '');
+        }
+
+        if (!emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
+            const msg = currentLang === 'en' ? 'Enter a valid email address.' : 'Ingresá un correo electrónico válido.';
+            setFieldError(emailInput, emailErr, msg);
+            firstInvalid = firstInvalid || emailInput;
+        } else {
+            setFieldError(emailInput, emailErr, '');
+        }
+
+        if (!detailsInput.value.trim() || detailsInput.value.trim().length < 10) {
+            const msg = currentLang === 'en' ? 'Tell me briefly what you need (at least 10 characters).' : 'Contame brevemente qué necesitás (mínimo 10 caracteres).';
+            setFieldError(detailsInput, detailsErr, msg);
+            firstInvalid = firstInvalid || detailsInput;
+        } else {
+            setFieldError(detailsInput, detailsErr, '');
+        }
+
+        if (firstInvalid) {
             feedback.textContent = t('form.errEmpty');
             feedback.classList.add('is-error');
             feedback.hidden = false;
+            firstInvalid.focus();
             return;
         }
 
         submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
         submitBtn.textContent = t('form.sending');
 
         try {
@@ -927,6 +1031,7 @@ function initInquiryForm() {
             feedback.hidden = false;
         } finally {
             submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-busy');
             submitBtn.textContent = t('form.submit');
         }
     });

@@ -9,6 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
@@ -79,7 +80,11 @@
                                 <span class="plane-tag" data-i18n="hero.tagRealEstate">Inmobiliaria</span>
                             </div>
                             <div class="plane-screen">
-                                <img src="assets/horacioloria.png" alt="Horacio Loria Propiedades" fetchpriority="high" width="1280" height="800">
+                                <picture>
+                                    <source type="image/avif" srcset="/img/horacio-loria-propiedades-necochea-480.avif 480w, /img/horacio-loria-propiedades-necochea-800.avif 800w, /img/horacio-loria-propiedades-necochea-1280.avif 1280w" sizes="(max-width: 980px) 92vw, 48vw">
+                                    <source type="image/webp" srcset="/img/horacio-loria-propiedades-necochea-480.webp 480w, /img/horacio-loria-propiedades-necochea-800.webp 800w, /img/horacio-loria-propiedades-necochea-1280.webp 1280w" sizes="(max-width: 980px) 92vw, 48vw">
+                                    <img src="/img/horacio-loria-propiedades-necochea-800.webp" alt="Portal web de Horacio Loria Propiedades en Necochea y Quequén" fetchpriority="high" decoding="sync" width="1280" height="800">
+                                </picture>
                                 <div class="plane-glare" aria-hidden="true"></div>
                             </div>
                         </button>
@@ -91,7 +96,11 @@
                                 <span class="plane-tag" data-i18n="hero.tagMedia">Audiovisual</span>
                             </div>
                             <div class="plane-screen">
-                                <img src="assets/nfgvoiceover.png" alt="NFG Voiceover" fetchpriority="low" width="1280" height="800">
+                                <picture>
+                                    <source type="image/avif" srcset="/img/nfg-voiceover-estudio-480.avif 480w, /img/nfg-voiceover-estudio-800.avif 800w, /img/nfg-voiceover-estudio-1280.avif 1280w" sizes="(max-width: 980px) 92vw, 48vw">
+                                    <source type="image/webp" srcset="/img/nfg-voiceover-estudio-480.webp 480w, /img/nfg-voiceover-estudio-800.webp 800w, /img/nfg-voiceover-estudio-1280.webp 1280w" sizes="(max-width: 980px) 92vw, 48vw">
+                                    <img src="/img/nfg-voiceover-estudio-800.webp" alt="Plataforma bilingüe de NFG Voiceover" fetchpriority="low" decoding="async" width="1280" height="800">
+                                </picture>
                                 <div class="plane-glare" aria-hidden="true"></div>
                             </div>
                         </button>
@@ -103,7 +112,11 @@
                                 <span class="plane-tag" data-i18n="hero.tagHospitality">Hotelería</span>
                             </div>
                             <div class="plane-screen">
-                                <img src="assets/tresreyeshotel.png" alt="Hotel 3 Reyes" fetchpriority="low" width="1280" height="800">
+                                <picture>
+                                    <source type="image/avif" srcset="/img/hotel-tres-reyes-necochea-480.avif 480w, /img/hotel-tres-reyes-necochea-800.avif 800w, /img/hotel-tres-reyes-necochea-1280.avif 1280w" sizes="(max-width: 980px) 92vw, 48vw">
+                                    <source type="image/webp" srcset="/img/hotel-tres-reyes-necochea-480.webp 480w, /img/hotel-tres-reyes-necochea-800.webp 800w, /img/hotel-tres-reyes-necochea-1280.webp 1280w" sizes="(max-width: 980px) 92vw, 48vw">
+                                    <img src="/img/hotel-tres-reyes-necochea-800.webp" alt="Sitio web de reservas directas de Hotel 3 Reyes en Necochea" fetchpriority="low" decoding="async" width="1280" height="800">
+                                </picture>
                                 <div class="plane-glare" aria-hidden="true"></div>
                             </div>
                         </button>
@@ -151,7 +164,11 @@
                                             <span class="viewport-url">horacioloriainmobiliaria.com.ar</span>
                                         </div>
                                         <div class="viewport-screen">
-                                            <img src="assets/horacioloria.png" alt="Horacio Loria Propiedades" loading="lazy" width="1280" height="800">
+                                            <picture>
+                                                <source type="image/avif" srcset="/img/horacio-loria-propiedades-necochea-480.avif 480w, /img/horacio-loria-propiedades-necochea-800.avif 800w, /img/horacio-loria-propiedades-necochea-1280.avif 1280w" sizes="(max-width: 980px) 90vw, 52vw">
+                                                <source type="image/webp" srcset="/img/horacio-loria-propiedades-necochea-480.webp 480w, /img/horacio-loria-propiedades-necochea-800.webp 800w, /img/horacio-loria-propiedades-necochea-1280.webp 1280w" sizes="(max-width: 980px) 90vw, 52vw">
+                                                <img src="/img/horacio-loria-propiedades-necochea-800.webp" alt="Captura del portal inmobiliario Horacio Loria Propiedades en Necochea" loading="lazy" decoding="async" width="1280" height="800">
+                                            </picture>
                                         </div>
                                     </div>
                                 </a>
@@ -186,7 +203,11 @@
                                             <span class="viewport-url">tresreyeshotel.com.ar</span>
                                         </div>
                                         <div class="viewport-screen">
-                                            <img src="assets/tresreyeshotel.png" alt="Hotel 3 Reyes" loading="lazy" width="1280" height="800">
+                                            <picture>
+                                                <source type="image/avif" srcset="/img/hotel-tres-reyes-necochea-480.avif 480w, /img/hotel-tres-reyes-necochea-800.avif 800w, /img/hotel-tres-reyes-necochea-1280.avif 1280w" sizes="(max-width: 980px) 90vw, 52vw">
+                                                <source type="image/webp" srcset="/img/hotel-tres-reyes-necochea-480.webp 480w, /img/hotel-tres-reyes-necochea-800.webp 800w, /img/hotel-tres-reyes-necochea-1280.webp 1280w" sizes="(max-width: 980px) 90vw, 52vw">
+                                                <img src="/img/hotel-tres-reyes-necochea-800.webp" alt="Captura del motor de reservas directas de Hotel 3 Reyes Necochea" loading="lazy" decoding="async" width="1280" height="800">
+                                            </picture>
                                         </div>
                                     </div>
                                 </a>
@@ -221,7 +242,11 @@
                                             <span class="viewport-url">nfgvoiceover.com.ar</span>
                                         </div>
                                         <div class="viewport-screen">
-                                            <img src="assets/nfgvoiceover.png" alt="NFG Voiceover" loading="lazy" width="1280" height="800">
+                                            <picture>
+                                                <source type="image/avif" srcset="/img/nfg-voiceover-estudio-480.avif 480w, /img/nfg-voiceover-estudio-800.avif 800w, /img/nfg-voiceover-estudio-1280.avif 1280w" sizes="(max-width: 980px) 90vw, 52vw">
+                                                <source type="image/webp" srcset="/img/nfg-voiceover-estudio-480.webp 480w, /img/nfg-voiceover-estudio-800.webp 800w, /img/nfg-voiceover-estudio-1280.webp 1280w" sizes="(max-width: 980px) 90vw, 52vw">
+                                                <img src="/img/nfg-voiceover-estudio-800.webp" alt="Captura del sitio web bilingüe de NFG Voiceover" loading="lazy" decoding="async" width="1280" height="800">
+                                            </picture>
                                         </div>
                                     </div>
                                 </a>
@@ -256,7 +281,11 @@
                                             <span class="viewport-url">grandlinetcg.com.ar</span>
                                         </div>
                                         <div class="viewport-screen">
-                                            <img src="assets/grandlinetcg.png" alt="Grand Line TCG" loading="lazy" width="1280" height="800">
+                                            <picture>
+                                                <source type="image/avif" srcset="/img/grand-line-tcg-argentina-480.avif 480w, /img/grand-line-tcg-argentina-800.avif 800w, /img/grand-line-tcg-argentina-1280.avif 1280w" sizes="(max-width: 980px) 90vw, 52vw">
+                                                <source type="image/webp" srcset="/img/grand-line-tcg-argentina-480.webp 480w, /img/grand-line-tcg-argentina-800.webp 800w, /img/grand-line-tcg-argentina-1280.webp 1280w" sizes="(max-width: 980px) 90vw, 52vw">
+                                                <img src="/img/grand-line-tcg-argentina-800.webp" alt="Captura de la tienda online Grand Line TCG Argentina" loading="lazy" decoding="async" width="1280" height="800">
+                                            </picture>
                                         </div>
                                     </div>
                                 </a>
@@ -291,7 +320,11 @@
                                             <span class="viewport-url">hotellosmirasoles.com.ar</span>
                                         </div>
                                         <div class="viewport-screen">
-                                            <img src="assets/hotellosmirasoles.png" alt="Hotel Los Mirasoles" loading="lazy" width="1280" height="800">
+                                            <picture>
+                                                <source type="image/avif" srcset="/img/hotel-los-mirasoles-necochea-480.avif 480w, /img/hotel-los-mirasoles-necochea-800.avif 800w, /img/hotel-los-mirasoles-necochea-1280.avif 1280w" sizes="(max-width: 980px) 90vw, 52vw">
+                                                <source type="image/webp" srcset="/img/hotel-los-mirasoles-necochea-480.webp 480w, /img/hotel-los-mirasoles-necochea-800.webp 800w, /img/hotel-los-mirasoles-necochea-1280.webp 1280w" sizes="(max-width: 980px) 90vw, 52vw">
+                                                <img src="/img/hotel-los-mirasoles-necochea-800.webp" alt="Captura del cotizador de estadías de Hotel Los Mirasoles en Necochea" loading="lazy" decoding="async" width="1280" height="800">
+                                            </picture>
                                         </div>
                                     </div>
                                 </a>
@@ -322,7 +355,11 @@
                     <div class="ledger-rows" id="clientLedger">
                         <a href="https://suplementostop.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row is-highlighted" data-sector="ecommerce" data-summary-key="archive.row1.summary" data-summary="Tienda oficial en Recoleta (CABA) con buscador instantáneo, reglas de descuento por medio de pago y stock en base de datos.">
                             <div class="ledger-thumb-wrap">
-                                <img src="assets/suplementostop.png" alt="Suplementos Top Recoleta" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                                <picture>
+                                    <source type="image/avif" srcset="/img/suplementos-top-recoleta-480.avif 480w, /img/suplementos-top-recoleta-800.avif 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <source type="image/webp" srcset="/img/suplementos-top-recoleta-480.webp 480w, /img/suplementos-top-recoleta-800.webp 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <img src="/img/suplementos-top-recoleta-800.webp" alt="Tienda online Suplementos Top Recoleta" class="ledger-thumb" fetchpriority="low" loading="lazy" decoding="async" width="1280" height="800">
+                                </picture>
                             </div>
                             <div class="row-text-group">
                                 <div class="row-main">
@@ -335,7 +372,11 @@
 
                         <a href="https://dydhotel.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="hoteleria" data-summary-key="archive.row2.summary" data-summary="Plataforma hotelera en Villa Díaz Vélez con consulta directa por categoría de habitación y administración sobre Supabase.">
                             <div class="ledger-thumb-wrap">
-                                <img src="assets/dydhotel.png" alt="DYD Hotel Necochea" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                                <picture>
+                                    <source type="image/avif" srcset="/img/dyd-hotel-necochea-480.avif 480w, /img/dyd-hotel-necochea-800.avif 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <source type="image/webp" srcset="/img/dyd-hotel-necochea-480.webp 480w, /img/dyd-hotel-necochea-800.webp 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <img src="/img/dyd-hotel-necochea-800.webp" alt="Sitio web de reservas de DYD Hotel Necochea" class="ledger-thumb" fetchpriority="low" loading="lazy" decoding="async" width="1280" height="800">
+                                </picture>
                             </div>
                             <div class="row-text-group">
                                 <div class="row-main">
@@ -348,7 +389,11 @@
 
                         <a href="https://hotelaltamare.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="hoteleria" data-summary-key="archive.row3.summary" data-summary="Sitio web oficial y canal de reservas directas para hotel con suites, hidromasaje y microcine a 30 metros de la playa.">
                             <div class="ledger-thumb-wrap">
-                                <img src="assets/altamare.png" alt="Alta Mare Hotel & Suites" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                                <picture>
+                                    <source type="image/avif" srcset="/img/alta-mare-hotel-necochea-480.avif 480w, /img/alta-mare-hotel-necochea-800.avif 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <source type="image/webp" srcset="/img/alta-mare-hotel-necochea-480.webp 480w, /img/alta-mare-hotel-necochea-800.webp 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <img src="/img/alta-mare-hotel-necochea-800.webp" alt="Sitio web de Alta Mare Hotel y Suites en Necochea" class="ledger-thumb" fetchpriority="low" loading="lazy" decoding="async" width="1280" height="800">
+                                </picture>
                             </div>
                             <div class="row-text-group">
                                 <div class="row-main">
@@ -361,7 +406,11 @@
 
                         <a href="https://azkabanstore.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="ecommerce" data-summary-key="archive.row4.summary" data-summary="Tienda online de indumentaria urbana y deportiva con selector de talles, colecciones de temporada y envíos nacionales.">
                             <div class="ledger-thumb-wrap">
-                                <img src="assets/azkabanstore.png" alt="Azkaban Store" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                                <picture>
+                                    <source type="image/avif" srcset="/img/azkaban-store-indumentaria-480.avif 480w, /img/azkaban-store-indumentaria-800.avif 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <source type="image/webp" srcset="/img/azkaban-store-indumentaria-480.webp 480w, /img/azkaban-store-indumentaria-800.webp 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <img src="/img/azkaban-store-indumentaria-800.webp" alt="Catálogo online de indumentaria Azkaban Store" class="ledger-thumb" fetchpriority="low" loading="lazy" decoding="async" width="1280" height="800">
+                                </picture>
                             </div>
                             <div class="row-text-group">
                                 <div class="row-main">
@@ -374,7 +423,11 @@
 
                         <a href="https://www.jokerssuplementosdeportivos.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="ecommerce" data-summary-key="archive.row5.summary" data-summary="E-commerce regional para La Plata, Berisso y Ensenada con carrito persistente, promociones bancarias y sincronización Firebase.">
                             <div class="ledger-thumb-wrap">
-                                <img src="assets/jokers.png" alt="Joker's Suplementos" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                                <picture>
+                                    <source type="image/avif" srcset="/img/jokers-suplementos-deportivos-480.avif 480w, /img/jokers-suplementos-deportivos-800.avif 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <source type="image/webp" srcset="/img/jokers-suplementos-deportivos-480.webp 480w, /img/jokers-suplementos-deportivos-800.webp 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <img src="/img/jokers-suplementos-deportivos-800.webp" alt="E-commerce Joker's Suplementos Deportivos" class="ledger-thumb" fetchpriority="low" loading="lazy" decoding="async" width="1280" height="800">
+                                </picture>
                             </div>
                             <div class="row-text-group">
                                 <div class="row-main">
@@ -387,7 +440,11 @@
 
                         <a href="https://suplementoschivil.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="ecommerce" data-summary-key="archive.row6.summary" data-summary="Catálogo e-commerce sincronizado en tiempo real con Supabase, filtrado por objetivos físicos y guía nutricional.">
                             <div class="ledger-thumb-wrap">
-                                <img src="assets/suplementoschivil.png" alt="Suplementos Chivilcoy" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                                <picture>
+                                    <source type="image/avif" srcset="/img/suplementos-chivilcoy-480.avif 480w, /img/suplementos-chivilcoy-800.avif 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <source type="image/webp" srcset="/img/suplementos-chivilcoy-480.webp 480w, /img/suplementos-chivilcoy-800.webp 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <img src="/img/suplementos-chivilcoy-800.webp" alt="Tienda online Suplementos Chivilcoy" class="ledger-thumb" fetchpriority="low" loading="lazy" decoding="async" width="1280" height="800">
+                                </picture>
                             </div>
                             <div class="row-text-group">
                                 <div class="row-main">
@@ -400,7 +457,11 @@
 
                         <a href="https://www.emilianocustomshop.com.ar/" target="_blank" rel="noopener noreferrer" class="ledger-row" data-sector="ecommerce" data-summary-key="archive.row7.summary" data-summary="Tienda oficial mayorista y minorista de estética vehicular, detailing e iluminación automotriz con envíos a todo el país.">
                             <div class="ledger-thumb-wrap">
-                                <img src="assets/emiliano.png" alt="Emiliano Custom Shop" class="ledger-thumb" fetchpriority="low" loading="lazy" width="1280" height="800">
+                                <picture>
+                                    <source type="image/avif" srcset="/img/emiliano-custom-shop-480.avif 480w, /img/emiliano-custom-shop-800.avif 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <source type="image/webp" srcset="/img/emiliano-custom-shop-480.webp 480w, /img/emiliano-custom-shop-800.webp 800w" sizes="(max-width: 980px) 92vw, 45vw">
+                                    <img src="/img/emiliano-custom-shop-800.webp" alt="E-commerce automotriz Emiliano Custom Shop" class="ledger-thumb" fetchpriority="low" loading="lazy" decoding="async" width="1280" height="800">
+                                </picture>
                             </div>
                             <div class="row-text-group">
                                 <div class="row-main">
@@ -419,7 +480,7 @@
                                 <span id="ledgerPreviewBarUrl" class="viewport-url">suplementostop.com.ar</span>
                             </div>
                             <div class="preview-image-box">
-                                <img id="ledgerPreviewImage" src="assets/suplementostop.png" alt="Suplementos Top Recoleta" loading="lazy" width="1280" height="800">
+                                <img id="ledgerPreviewImage" src="/img/suplementos-top-recoleta-800.webp" alt="Vista previa Suplementos Top Recoleta" loading="lazy" decoding="async" width="1280" height="800">
                             </div>
                             <div class="preview-caption">
                                 <div class="preview-caption-top">

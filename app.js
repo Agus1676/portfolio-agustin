@@ -465,7 +465,7 @@ function initWebGLFluidShader(prefersReducedMotion) {
             float v = 0.0;
             float a = 0.5;
             mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < 3; i++) {
                 v += a * noise(p);
                 p = rot * p * 2.02;
                 a *= 0.5;
@@ -561,8 +561,13 @@ function initWebGLFluidShader(prefersReducedMotion) {
     let rafId = null;
     const startTime = performance.now();
 
+    const isLowPowerOrMobile =
+        prefersReducedMotion.matches ||
+        window.innerWidth <= 980 ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+
     function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = isLowPowerOrMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
         const w = Math.max(280, Math.floor(canvas.clientWidth * dpr));
         const h = Math.max(240, Math.floor(canvas.clientHeight * dpr));
         if (canvas.width !== w || canvas.height !== h) {
@@ -573,6 +578,7 @@ function initWebGLFluidShader(prefersReducedMotion) {
     }
 
     window.addEventListener('pointermove', (e) => {
+        if (isLowPowerOrMobile) return;
         const rect = heroSection.getBoundingClientRect();
         if (rect.bottom < 0) return;
         const nx = e.clientX / Math.max(1, window.innerWidth);
@@ -587,17 +593,24 @@ function initWebGLFluidShader(prefersReducedMotion) {
     window.addEventListener('resize', resize, { passive: true });
     resize();
 
+    let lastRender = 0;
     function renderFrame(now) {
         if (!isVisible) {
             rafId = null;
             return;
         }
 
+        if (!isLowPowerOrMobile && now - lastRender < 32) {
+            rafId = requestAnimationFrame(renderFrame);
+            return;
+        }
+        lastRender = now;
+
         mouseX += (targetMouseX - mouseX) * 0.065;
         mouseY += (targetMouseY - mouseY) * 0.065;
         energy *= 0.94;
 
-        const elapsed = prefersReducedMotion.matches ? 2.5 : (now - startTime) * 0.001;
+        const elapsed = isLowPowerOrMobile ? 2.5 : (now - startTime) * 0.001;
 
         gl.uniform2f(uRes, canvas.width, canvas.height);
         gl.uniform1f(uTime, elapsed);
@@ -605,8 +618,10 @@ function initWebGLFluidShader(prefersReducedMotion) {
         gl.uniform1f(uEnergy, energy);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-        if (!prefersReducedMotion.matches) {
+        if (!isLowPowerOrMobile) {
             rafId = requestAnimationFrame(renderFrame);
+        } else {
+            rafId = null;
         }
     }
 

@@ -1,0 +1,4 @@
+fecha,sesion_id,fuente,medio,campana,pagina_entrada,evento_conversion,canal_contacto,conversion
+YYYY-MM-DD,,google,organic,,/,click_presupuesto,Formulario,0
+YYYY-MM-DD,,instagram,social,,/,click_whatsapp,WhatsApp,0
+YYYY-MM-DD,,direct,none,,/servicios/ecommerce,submit_form,Formulario,1

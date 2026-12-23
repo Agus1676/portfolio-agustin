@@ -137,17 +137,17 @@
 
             <div class="header-controls">
                 <nav class="primary-nav" id="primaryNav" aria-label="Navegación principal">
-                    <a href="#trabajos" data-i18n="nav.work">Proyectos</a>
+                    <a href="/proyectos" data-i18n="nav.work">Proyectos</a>
                     <a href="#archivo" data-i18n="nav.clients">Clientes en vivo</a>
-                    <a href="#capacidades" data-i18n="nav.services">Servicios</a>
-                    <a href="#proceso" data-i18n="nav.process">Proceso</a>
+                    <a href="/servicios" data-i18n="nav.services">Servicios</a>
+                    <a href="/proceso" data-i18n="nav.process">Proceso</a>
                     <a href="#contacto" class="nav-cta" data-i18n="nav.cta">Consultar proyecto</a>
                 </nav>
 
-                <div class="lang-segmented" id="langSwitch" role="group" aria-label="Idioma / Language">
+                <div class="lang-segmented" id="langSwitch" role="group" aria-label="Idioma / Language" data-active-lang="es">
                     <span class="lang-thumb" aria-hidden="true"></span>
-                    <button type="button" class="lang-seg-btn is-active" data-lang-btn="es" aria-pressed="true">ES</button>
-                    <button type="button" class="lang-seg-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+                    <a href="/" class="lang-seg-btn is-active" style="display:flex;align-items:center;justify-content:center;" aria-current="page">ES</a>
+                    <a href="/en" class="lang-seg-btn" style="display:flex;align-items:center;justify-content:center;" hreflang="en">EN</a>
                 </div>
 
                 <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú">
@@ -262,7 +262,10 @@
                                         <span>Prisma ORM</span>
                                         <span data-i18n="case1.tag4">Panel Propietario</span>
                                     </div>
-                                    <a href="https://horacioloriainmobiliaria.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive">Abrir plataforma en vivo</a>
+                                    <div style="display:flex;gap:18px;flex-wrap:wrap;">
+                                        <a href="/proyectos/horacio-loria-propiedades" class="stack-link">Ver caso completo</a>
+                                        <a href="https://horacioloriainmobiliaria.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive" data-track-event="view_project">Abrir plataforma en vivo</a>
+                                    </div>
                                 </div>
                                 <a href="https://horacioloriainmobiliaria.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-visual" data-cursor-target aria-label="Horacio Loria Propiedades">
                                     <div class="viewport-frame">
@@ -301,7 +304,10 @@
                                         <span>Supabase</span>
                                         <span data-i18n="case2.tag4">Reservas Directas</span>
                                     </div>
-                                    <a href="https://tresreyeshotel.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive">Abrir plataforma en vivo</a>
+                                    <div style="display:flex;gap:18px;flex-wrap:wrap;">
+                                        <a href="/proyectos/hotel-3-reyes" class="stack-link">Ver caso completo</a>
+                                        <a href="https://tresreyeshotel.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive" data-track-event="view_project">Abrir plataforma en vivo</a>
+                                    </div>
                                 </div>
                                 <a href="https://tresreyeshotel.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-visual" data-cursor-target aria-label="Hotel 3 Reyes">
                                     <div class="viewport-frame">
@@ -340,7 +346,10 @@
                                         <span>Vercel Blob Audio</span>
                                         <span data-i18n="case3.tag4">Multi-idioma ES/EN</span>
                                     </div>
-                                    <a href="https://nfgvoiceover.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive">Abrir plataforma en vivo</a>
+                                    <div style="display:flex;gap:18px;flex-wrap:wrap;">
+                                        <a href="/proyectos/nfg-voiceover" class="stack-link">Ver caso completo</a>
+                                        <a href="https://nfgvoiceover.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive" data-track-event="view_project">Abrir plataforma en vivo</a>
+                                    </div>
                                 </div>
                                 <a href="https://nfgvoiceover.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-visual" data-cursor-target aria-label="NFG Voiceover">
                                     <div class="viewport-frame">
@@ -379,7 +388,10 @@
                                         <span>Neon Postgres</span>
                                         <span data-i18n="case4.tag4">Precios USD/ARS</span>
                                     </div>
-                                    <a href="https://grandlinetcg.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive">Abrir plataforma en vivo</a>
+                                    <div style="display:flex;gap:18px;flex-wrap:wrap;">
+                                        <a href="/proyectos/grand-line-tcg" class="stack-link">Ver caso completo</a>
+                                        <a href="https://grandlinetcg.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive" data-track-event="view_project">Abrir plataforma en vivo</a>
+                                    </div>
                                 </div>
                                 <a href="https://grandlinetcg.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-visual" data-cursor-target aria-label="Grand Line TCG">
                                     <div class="viewport-frame">
@@ -418,7 +430,10 @@
                                         <span data-i18n="case5.tag3">Cotizador de Estadías</span>
                                         <span data-i18n="case5.tag4">SEO Local</span>
                                     </div>
-                                    <a href="https://hotellosmirasoles.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive">Abrir plataforma en vivo</a>
+                                    <div style="display:flex;gap:18px;flex-wrap:wrap;">
+                                        <a href="/proyectos/hotel-los-mirasoles" class="stack-link">Ver caso completo</a>
+                                        <a href="https://hotellosmirasoles.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-link" data-i18n="work.openLive" data-track-event="view_project">Abrir plataforma en vivo</a>
+                                    </div>
                                 </div>
                                 <a href="https://hotellosmirasoles.com.ar/" target="_blank" rel="noopener noreferrer" class="stack-visual" data-cursor-target aria-label="Hotel Los Mirasoles">
                                     <div class="viewport-frame">
@@ -616,21 +631,25 @@
                     <article class="capability-block">
                         <h3 data-i18n="services.s1.title">E-Commerce y catálogos con stock real</h3>
                         <p data-i18n="services.s1.desc">Tiendas veloces pensadas para recibir tráfico de campañas sin caídas ni demoras. Gestión de inventario en tiempo real, variantes, precios bimonetarios, descuentos por medio de pago y panel privado simple para tu equipo.</p>
+                        <p style="margin-top:12px;margin-bottom:0;"><a href="/servicios/ecommerce" class="stack-link">Ver servicio y casos reales</a></p>
                     </article>
 
                     <article class="capability-block">
                         <h3 data-i18n="services.s2.title">Sistemas de reserva para hoteles e inmobiliarias</h3>
                         <p data-i18n="services.s2.desc">Canales propios de consulta y reserva directa para captar clientes sin entregar margen a plataformas intermediarias. Cotizadores de estadía por fechas, filtros avanzados de propiedades y posicionamiento local en Google.</p>
+                        <p style="margin-top:12px;margin-bottom:0;"><a href="/servicios/reservas-hoteles-inmobiliarias" class="stack-link">Ver servicio y casos reales</a></p>
                     </article>
 
                     <article class="capability-block">
                         <h3 data-i18n="services.s3.title">Aplicaciones web y software a medida</h3>
                         <p data-i18n="services.s3.desc">Portales autogestionables, reproductores multimedia en la nube, paneles administrativos con control de acceso y bases de datos PostgreSQL diseñadas específicamente alrededor de tu flujo de trabajo.</p>
+                        <p style="margin-top:12px;margin-bottom:0;"><a href="/servicios/software-a-medida" class="stack-link">Ver servicio y casos reales</a></p>
                     </article>
 
                     <article class="capability-block">
                         <h3 data-i18n="services.s4.title">Automatización con IA, agentes y chatbots</h3>
                         <p data-i18n="services.s4.desc">Asistentes conversacionales con inteligencia artificial integrados a tu web, agenda y base de datos. Flujos automatizados a medida para atender consultas las 24 horas, calificar clientes potenciales, consultar disponibilidad o stock y eliminar tareas manuales repetitivas.</p>
+                        <p style="margin-top:12px;margin-bottom:0;"><a href="/servicios/automatizacion-ia-chatbots" class="stack-link">Ver servicio y casos reales</a></p>
                     </article>
                 </div>
             </div>

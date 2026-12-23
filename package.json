@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-sitemap.mjs",
     "preview": "vite preview"
   },
   "devDependencies": {
+    "lighthouse": "^13.9.1",
+    "sharp": "^0.35.6",
     "vite": "^5.0.0"
   },
   "dependencies": {
